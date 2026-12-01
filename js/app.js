@@ -197,7 +197,7 @@ function normalizeWord(word) {
   return /^[A-Z][a-z’'-]*$/.test(word) && !isProperNoun ? word.toLowerCase() : word;
 }
 
-function addPickedWord(word, p, where, meaning) {
+function addPickedWord(word, p, where, meaning, bases) {
   const words = loadPickedWords();
   if (words.some((w) => w.word.toLowerCase() === word.toLowerCase())) return false;
   const plainEn = p.en.replace(/_/g, '');
@@ -205,6 +205,8 @@ function addPickedWord(word, p, where, meaning) {
   words.push({
     word,
     meaning,
+    // 単語帳が drank と drink のような変化形を同じ語として扱えるよう、辞書の元の形も渡す
+    bases,
     sentence,
     // 訳は段落単位なので、段落が1文のときだけ添える（1文に長い段落訳が付くと対応がずれる）
     translation: isWhole ? p.ja.replace(/_/g, '') : '',
@@ -250,14 +252,14 @@ async function showWordPanel(word, p, where) {
   });
   if (entries.length === 0) box.append(el('p', '', '辞書に見つかりませんでした。意味は単語帳で書き足せます。'));
   const meaning = entries.map((entry) => `${entry.head}：${entry.meaning}`).join(' ／ ');
-  panelTarget = { word, p, where, meaning };
+  panelTarget = { word, p, where, meaning, bases: entries.map((entry) => entry.head) };
   document.getElementById('panelWord').textContent = word;
   document.getElementById('wordPanel').hidden = false;
 }
 
 function sendPanelWord() {
-  const { word, p, where, meaning } = panelTarget;
-  const added = addPickedWord(word, p, where, meaning);
+  const { word, p, where, meaning, bases } = panelTarget;
+  const added = addPickedWord(word, p, where, meaning, bases);
   document.getElementById('wordPanel').hidden = true;
   // 選んだままだと次の語を選ぶときに邪魔なので、送ったら選択を外す
   window.getSelection()?.removeAllRanges();

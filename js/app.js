@@ -259,6 +259,8 @@ function sendPanelWord() {
   const { word, p, where, meaning } = panelTarget;
   const added = addPickedWord(word, p, where, meaning);
   document.getElementById('wordPanel').hidden = true;
+  // 選んだままだと次の語を選ぶときに邪魔なので、送ったら選択を外す
+  window.getSelection()?.removeAllRanges();
   // クリップボードは上書きされるので、毎回それまでに選んだ語をまとめてコピーする
   handleSendWords(added ? `「${word}」を追加。` : `「${word}」は追加済み。`);
 }

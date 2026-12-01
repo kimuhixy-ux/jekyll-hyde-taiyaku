@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="ジキルとハイド">
-  <meta name="description" content="スティーヴンソン『ジキル博士とハイド氏』の英文と日本語訳を段落ごとに並べて読む英語学習用の対訳アプリ">
-  <title>ジキルとハイド 対訳</title>
+  <meta name="apple-mobile-web-app-title" content="英米古典 対訳">
+  <meta name="description" content="英米の古典（ジキルとハイド、カンタヴィルの幽霊、書記バートルビー、スリーピー・ホロウの伝説）の英文と日本語訳を段落ごとに並べて読む英語学習用の対訳アプリ">
+  <title>英米古典 対訳</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -16,8 +16,8 @@
 </head>
 <body>
   <header class="top-bar">
-    <button type="button" id="backButton" class="icon-button" aria-label="目次へ戻る" hidden>‹ 目次</button>
-    <h1 id="barTitle" class="bar-title">ジキルとハイド 対訳</h1>
+    <button type="button" id="backButton" class="icon-button" aria-label="戻る" hidden>‹ 目次</button>
+    <h1 id="barTitle" class="bar-title">英米古典 対訳</h1>
     <div class="mode-switch" role="group" aria-label="表示の切り替え">
       <button type="button" data-mode="both" aria-pressed="true">対訳</button>
       <button type="button" data-mode="en" aria-pressed="false">英文</button>
@@ -47,26 +47,39 @@
     </div>
   </section>
 
-  <template id="tocTemplate">
+  <template id="shelfTemplate">
     <section class="toc">
-      <p class="book-title">Strange Case of Dr Jekyll and Mr Hyde</p>
-      <p class="book-sub">ロバート・ルイス・スティーヴンソン（1886年）<br>ジキル博士とハイド氏の奇妙な事件</p>
+      <p class="book-title">英米古典 対訳</p>
+      <p class="book-sub">英米の名作を、英文と新訳で段落ごとに読む</p>
       <button type="button" class="resume-button" hidden></button>
       <ol class="chapter-list"></ol>
       <section class="howto">
         <h2>使い方</h2>
         <ul>
-          <li>章を選ぶと、英文と訳が段落ごとに並びます。</li>
+          <li>作品と章を選ぶと、英文と訳が段落ごとに並びます。</li>
           <li>「英文」は英文だけを表示します。まず自力で読みたいときに。</li>
           <li>「訳を隠す」は訳を伏せて表示し、タップした段落だけ訳が開きます。</li>
-          <li>読んでいた章と位置は自動で覚えます。</li>
+          <li>読んでいた章と位置は作品ごとに自動で覚えます。</li>
           <li>英文の単語をダブルクリックで選んで右クリックすると（iPhone では長押しで選ぶと）意味が出ます。「単語帳へ送る」で意味ごとコピーされ、単語帳アプリを開くと自動で取りこまれます。単語帳アプリの「文型クイズ・対訳から取りこむ」で登録できます。</li>
         </ul>
       </section>
       <footer class="credits">
-        <p>英文：Project Gutenberg 電子テキスト #43（パブリックドメイン）。</p>
+        <p>英文：Project Gutenberg の電子テキスト（パブリックドメイン）。</p>
         <p>日本語訳：このアプリのための新訳です。〔 〕は訳注です。</p>
         <p>単語の意味：EJDict（kujirahand、パブリックドメイン CC0）。人名などは補足しています。</p>
+      </footer>
+    </section>
+  </template>
+
+  <template id="tocTemplate">
+    <section class="toc">
+      <p class="book-title"></p>
+      <p class="book-sub"></p>
+      <button type="button" class="resume-button" hidden></button>
+      <ol class="chapter-list"></ol>
+      <footer class="credits">
+        <p class="credit-source"></p>
+        <p>日本語訳：このアプリのための新訳です。〔 〕は訳注です。</p>
       </footer>
     </section>
   </template>

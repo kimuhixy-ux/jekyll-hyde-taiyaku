@@ -1,12 +1,18 @@
 'use strict';
 
+// 保存場所の名前は1冊だけだった頃のまま。変えると読書位置や選んだ単語が消えてしまう
 const STORAGE_KEY = 'jekyllHydeTaiyaku';
+const APP_TITLE = '英米古典 対訳';
 const view = document.getElementById('view');
 const backButton = document.getElementById('backButton');
 const barTitle = document.getElementById('barTitle');
 const modeButtons = document.querySelectorAll('.mode-switch button');
 
+let books = [];
+let currentBook = null;
 let toc = [];
+const tocCache = new Map();
+let backHash = '';
 let saveTimer = 0;
 
 // 保存はブラウザ設定で使えないこともあるので、失敗しても動き続けるようにする
@@ -25,6 +31,34 @@ function saveState(patch) {
   } catch {
     // 保存できなくても読書そのものは続けられる
   }
+}
+
+// 読書位置は作品ごとに覚える。最後に開いた作品も覚えて、本棚から続きへ飛べるようにする
+function saveBookState(patch) {
+  const state = loadState();
+  const bookStates = { ...state.books };
+  bookStates[currentBook.id] = { ...bookStates[currentBook.id], ...patch };
+  saveState({ books: bookStates, lastBook: currentBook.id });
+}
+
+// 1冊だけだった頃の読書位置を、ジキルとハイドの位置として引き継ぐ
+function migrateState() {
+  const state = loadState();
+  if (!state.chapter || state.books) return;
+  saveState({
+    books: { 'jekyll-hyde': { chapter: state.chapter, para: state.para || 1 } },
+    lastBook: 'jekyll-hyde',
+    chapter: undefined,
+    para: undefined,
+  });
+}
+
+function chapterHash(no, paraNo) {
+  return `book=${currentBook.id}&ch=${no}${paraNo > 1 ? `&p=${paraNo}` : ''}`;
+}
+
+function unitLabel(no) {
+  return `第${no}${currentBook.unit}`;
 }
 
 // 原文の _x_ は斜体の印。innerHTML を使わず em 要素に組み立てる
@@ -54,31 +88,75 @@ function setMode(mode) {
   saveState({ mode });
 }
 
-function renderToc() {
+function listButton(titleEn, titleJa, onClick) {
+  const li = el('li');
+  const btn = el('button');
+  btn.type = 'button';
+  btn.append(el('span', 'chapter-en', titleEn), el('span', 'chapter-ja', titleJa));
+  btn.addEventListener('click', onClick);
+  li.append(btn);
+  return li;
+}
+
+function renderShelf() {
   const state = loadState();
-  const frag = document.getElementById('tocTemplate').content.cloneNode(true);
+  const frag = document.getElementById('shelfTemplate').content.cloneNode(true);
   const list = frag.querySelector('.chapter-list');
-  toc.forEach((ch) => {
-    const li = el('li');
-    const btn = el('button');
-    btn.type = 'button';
-    btn.append(el('span', 'chapter-en', `${ch.no}. ${ch.titleEn}`));
-    btn.append(el('span', 'chapter-ja', `${ch.titleJa}（${ch.paragraphs}段落・${ch.words.toLocaleString()}語）`));
-    btn.addEventListener('click', () => { location.hash = `ch=${ch.no}`; });
-    li.append(btn);
-    list.append(li);
+  books.forEach((book) => {
+    const label = `${book.authorShort}『${book.titleJa}』（${book.year}年）`;
+    list.append(listButton(book.titleEn, label, () => { location.hash = `book=${book.id}`; }));
   });
-  const resume = frag.querySelector('.resume-button');
-  const last = toc.find((ch) => ch.no === state.chapter);
-  if (last) {
+  const last = books.find((b) => b.id === state.lastBook);
+  const pos = last && state.books?.[last.id];
+  if (pos?.chapter) {
+    const resume = frag.querySelector('.resume-button');
     resume.hidden = false;
-    resume.textContent = `続きから読む：第${last.no}章 ${last.titleJa}`;
-    resume.addEventListener('click', () => { location.hash = `ch=${last.no}&p=${state.para || 1}`; });
+    resume.textContent = `続きから読む：『${last.titleJa}』第${pos.chapter}${last.unit}`;
+    resume.addEventListener('click', () => {
+      location.hash = `book=${last.id}&ch=${pos.chapter}&p=${pos.para || 1}`;
+    });
   }
+  currentBook = null;
   view.replaceChildren(frag);
   backButton.hidden = true;
-  barTitle.textContent = 'ジキルとハイド 対訳';
+  barTitle.textContent = APP_TITLE;
   window.scrollTo(0, 0);
+}
+
+function fillBookInfo(frag) {
+  frag.querySelector('.book-title').textContent = currentBook.titleEn;
+  const sub = frag.querySelector('.book-sub');
+  sub.append(`${currentBook.author}（${currentBook.year}年）`, el('br'), currentBook.subtitleJa);
+  frag.querySelector('.credit-source').textContent =
+    `英文：Project Gutenberg 電子テキスト #${currentBook.gutenberg}（パブリックドメイン）。`;
+}
+
+function renderToc() {
+  const pos = loadState().books?.[currentBook.id] || {};
+  const frag = document.getElementById('tocTemplate').content.cloneNode(true);
+  fillBookInfo(frag);
+  const list = frag.querySelector('.chapter-list');
+  toc.forEach((ch) => {
+    const label = `${ch.titleJa}（${ch.paragraphs}段落・${ch.words.toLocaleString()}語）`;
+    list.append(listButton(`${ch.no}. ${ch.titleEn}`, label, () => { location.hash = chapterHash(ch.no); }));
+  });
+  const resume = frag.querySelector('.resume-button');
+  const last = toc.find((ch) => ch.no === pos.chapter);
+  if (last) {
+    resume.hidden = false;
+    resume.textContent = `続きから読む：${unitLabel(last.no)} ${last.titleJa}`;
+    resume.addEventListener('click', () => { location.hash = chapterHash(last.no, pos.para || 1); });
+  }
+  view.replaceChildren(frag);
+  setBack('‹ 本棚', '');
+  barTitle.textContent = currentBook.titleJa;
+  window.scrollTo(0, 0);
+}
+
+function setBack(label, hash) {
+  backButton.hidden = false;
+  backButton.textContent = label;
+  backHash = hash;
 }
 
 function buildParagraph(p, index, chNo) {
@@ -105,19 +183,19 @@ function buildChapterNav(no) {
   const prev = toc.find((c) => c.no === no - 1);
   const next = toc.find((c) => c.no === no + 1);
   if (prev) {
-    const b = el('button', '', `‹ 第${prev.no}章`);
+    const b = el('button', '', `‹ ${unitLabel(prev.no)}`);
     b.type = 'button';
-    b.addEventListener('click', () => { location.hash = `ch=${prev.no}`; });
+    b.addEventListener('click', () => { location.hash = chapterHash(prev.no); });
     nav.append(b);
   }
   const top = el('button', '', '目次');
   top.type = 'button';
-  top.addEventListener('click', () => { location.hash = ''; });
+  top.addEventListener('click', () => { location.hash = `book=${currentBook.id}`; });
   nav.append(top);
   if (next) {
-    const b = el('button', '', `第${next.no}章 ›`);
+    const b = el('button', '', `${unitLabel(next.no)} ›`);
     b.type = 'button';
-    b.addEventListener('click', () => { location.hash = `ch=${next.no}`; });
+    b.addEventListener('click', () => { location.hash = chapterHash(next.no); });
     nav.append(b);
   }
   return nav;
@@ -125,7 +203,7 @@ function buildChapterNav(no) {
 
 async function renderChapter(no, paraNo) {
   view.replaceChildren(el('p', 'message', '読み込み中…'));
-  const res = await fetch(`data/ch${String(no).padStart(2, '0')}.json`);
+  const res = await fetch(`data/${currentBook.id}/ch${String(no).padStart(2, '0')}.json`);
   if (!res.ok) throw new Error(`章データを読めませんでした (${res.status})`);
   const ch = await res.json();
   const head = el('header', 'chapter-head');
@@ -135,10 +213,10 @@ async function renderChapter(no, paraNo) {
   ch.paragraphs.forEach((p, i) => frag.append(buildParagraph(p, i, ch.no)));
   frag.append(buildChapterNav(ch.no));
   view.replaceChildren(frag);
-  backButton.hidden = false;
-  barTitle.textContent = `第${ch.no}章 ${ch.titleJa}`;
+  setBack('‹ 目次', `book=${currentBook.id}`);
+  barTitle.textContent = `${unitLabel(ch.no)} ${ch.titleJa}`;
   scrollToParagraph(paraNo);
-  saveState({ chapter: ch.no, para: paraNo || 1 });
+  saveBookState({ chapter: ch.no, para: paraNo || 1 });
 }
 
 function scrollToParagraph(paraNo) {
@@ -158,7 +236,7 @@ function rememberPosition() {
     const barHeight = document.querySelector('.top-bar').offsetHeight;
     const paras = view.querySelectorAll('.para');
     const current = [...paras].find((p) => p.getBoundingClientRect().bottom > barHeight + 8);
-    if (current) saveState({ para: Number(current.id.slice(1)) });
+    if (current && currentBook) saveBookState({ para: Number(current.id.slice(1)) });
   }, 300);
 }
 
@@ -192,9 +270,9 @@ function findSentence(text, word) {
   return { sentence: sentences.find((s) => pattern.test(s)) || text, isWhole: sentences.length === 1 };
 }
 
-// 文頭の大文字は辞書の見出しに合わせて小文字にする。人名・地名は大文字のまま残す
+// 文頭の大文字は辞書の見出しに合わせて小文字にする。人名・地名は作品ごとの一覧に従って大文字のまま残す
 function normalizeWord(word) {
-  const isProperNoun = /^(Utterson|Jekyll|Hyde|Lanyon|Poole|Enfield|Guest|Carew|Bradshaw|London|Soho|God)/.test(word);
+  const isProperNoun = (currentBook?.properNouns || []).some((name) => word.startsWith(name));
   return /^[A-Z][a-z’'-]*$/.test(word) && !isProperNoun ? word.toLowerCase() : word;
 }
 
@@ -211,7 +289,7 @@ function addPickedWord(word, p, where, meaning, bases) {
     sentence,
     // 訳は段落単位なので、段落が1文のときだけ添える（1文に長い段落訳が付くと対応がずれる）
     translation: isWhole ? p.ja.replace(/_/g, '') : '',
-    source: `スティーヴンソン『ジキル博士とハイド氏』第${where.chNo}章 ¶${where.paraNo}`,
+    source: `${currentBook.authorShort}『${currentBook.titleJa}』${unitLabel(where.chNo)} ¶${where.paraNo}`,
   });
   savePickedWords(words);
   return true;
@@ -327,10 +405,29 @@ function clearPickedWords() {
   savePickedWords([]);
 }
 
+// 目次は作品ごとに初めて開いたときだけ読む
+async function openBook(book) {
+  if (!tocCache.has(book.id)) {
+    const res = await fetch(`data/${book.id}/toc.json`);
+    if (!res.ok) throw new Error(`目次を読めませんでした (${res.status})`);
+    tocCache.set(book.id, await res.json());
+  }
+  currentBook = book;
+  toc = tocCache.get(book.id);
+}
+
 async function route() {
   const params = new URLSearchParams(location.hash.slice(1));
+  // 本棚ができる前の「ch=3」だけのリンクは、ジキルとハイドとして開く
+  const bookId = params.get('book') || (params.has('ch') ? 'jekyll-hyde' : '');
+  const book = books.find((b) => b.id === bookId);
   const no = Number(params.get('ch'));
   try {
+    if (!book) {
+      renderShelf();
+      return;
+    }
+    await openBook(book);
     if (toc.some((c) => c.no === no)) {
       await renderChapter(no, Number(params.get('p')) || 1);
     } else {
@@ -348,9 +445,10 @@ function syncBarHeight() {
 }
 
 async function init() {
+  migrateState();
   setMode(loadState().mode || 'both');
   modeButtons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  backButton.addEventListener('click', () => { location.hash = ''; });
+  backButton.addEventListener('click', () => { location.hash = backHash; });
   document.getElementById('sendButton').addEventListener('click', () => handleSendWords());
   document.getElementById('clearButton').addEventListener('click', clearPickedWords);
   document.getElementById('panelSend').addEventListener('click', sendPanelWord);
@@ -363,13 +461,13 @@ async function init() {
   syncBarHeight();
   window.addEventListener('resize', syncBarHeight);
   window.addEventListener('scroll', () => {
-    if (!backButton.hidden) rememberPosition();
+    if (view.querySelector('.para')) rememberPosition();
   }, { passive: true });
   try {
-    const res = await fetch('data/toc.json');
-    toc = await res.json();
+    const res = await fetch('data/books.json');
+    books = await res.json();
   } catch {
-    view.replaceChildren(el('p', 'message', '目次を読み込めませんでした。'));
+    view.replaceChildren(el('p', 'message', '本棚を読み込めませんでした。'));
     return;
   }
   window.addEventListener('hashchange', route);

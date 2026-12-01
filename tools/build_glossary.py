@@ -1,7 +1,7 @@
 """本文に出てくる語だけを EJDict（CC0）から抜き出して data/glossary.json を作る。
 
 使い方: python3 tools/build_glossary.py <EJDict の src フォルダ>
-全辞書（4.5万語）を端末に入れると重いので、この本で使う語に絞る。
+全辞書（4.5万語）を端末に入れると重いので、収録作品で使う語に絞る。
 """
 import json
 import re
@@ -73,13 +73,17 @@ def load_extra():
 def main():
   entries = load_dict(sys.argv[1])
   words = set()
-  for f in sorted((ROOT / 'data').glob('ch*.json')):
+  for f in sorted((ROOT / 'data').glob('*/ch*.json')):
     for p in json.loads(f.read_text(encoding='utf-8'))['paragraphs']:
       words.update(w.lower().replace('’', "'") for w in WORD_RE.findall(p['en'].replace('_', '')))
   extra = load_extra()
   glossary, missing = {}, []
   for w in sorted(words):
     hit = [{'head': w, 'meaning': extra[w]}] if w in extra else lookup(w, entries)
+    # Bartleby's や Otises のような所有格・複数形は、補った元の形の意味を出す
+    base = next((c for c in candidates(w) if c in extra), None)
+    if not hit and base:
+      hit = [{'head': base, 'meaning': extra[base]}]
     if hit:
       glossary[w] = hit
     else:

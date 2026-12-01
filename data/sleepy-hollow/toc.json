@@ -1,0 +1,65 @@
+[
+ {
+  "no": 1,
+  "titleEn": "Sleepy Hollow",
+  "titleJa": "まどろみの谷",
+  "paragraphs": 9,
+  "words": 1030
+ },
+ {
+  "no": 2,
+  "titleEn": "Ichabod Crane",
+  "titleJa": "教師イカボッド・クレーン",
+  "paragraphs": 12,
+  "words": 2030
+ },
+ {
+  "no": 3,
+  "titleEn": "Katrina Van Tassel",
+  "titleJa": "富農の娘カトリーナ",
+  "paragraphs": 6,
+  "words": 1345
+ },
+ {
+  "no": 4,
+  "titleEn": "Brom Bones",
+  "titleJa": "恋敵ブロム・ボーンズ",
+  "paragraphs": 7,
+  "words": 1525
+ },
+ {
+  "no": 5,
+  "titleEn": "The Frolic",
+  "titleJa": "ヴァン・タッセル家の宴",
+  "paragraphs": 15,
+  "words": 2007
+ },
+ {
+  "no": 6,
+  "titleEn": "Tales of the Headless Horseman",
+  "titleJa": "首なし騎士の怪談",
+  "paragraphs": 8,
+  "words": 1279
+ },
+ {
+  "no": 7,
+  "titleEn": "The Ride Home",
+  "titleJa": "真夜中の帰り道",
+  "paragraphs": 10,
+  "words": 1752
+ },
+ {
+  "no": 8,
+  "titleEn": "The Disappearance",
+  "titleJa": "消えた教師",
+  "paragraphs": 5,
+  "words": 805
+ },
+ {
+  "no": 9,
+  "titleEn": "Postscript",
+  "titleJa": "追記",
+  "paragraphs": 8,
+  "words": 430
+ }
+]

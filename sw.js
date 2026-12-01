@@ -1,7 +1,13 @@
 // データやコードを更新したら必ず番号を上げる（上げ忘れると端末に古い版が残る）
-const CACHE_NAME = 'jekyll-hyde-taiyaku-v9';
+const CACHE_NAME = 'jekyll-hyde-taiyaku-v10';
 
-const CHAPTER_FILES = Array.from({ length: 10 }, (_, i) => `data/ch${String(i + 1).padStart(2, '0')}.json`);
+// 作品ごとの章の数。オフラインでも全作品を読めるよう、最初に全部取っておく
+const BOOK_CHAPTERS = { 'jekyll-hyde': 10, canterville: 7, bartleby: 8, 'sleepy-hollow': 9 };
+
+const CHAPTER_FILES = Object.entries(BOOK_CHAPTERS).flatMap(([id, count]) => [
+  `data/${id}/toc.json`,
+  ...Array.from({ length: count }, (_, i) => `data/${id}/ch${String(i + 1).padStart(2, '0')}.json`),
+]);
 
 const PRECACHE = [
   './',
@@ -9,7 +15,7 @@ const PRECACHE = [
   'css/style.css',
   'js/app.js',
   'manifest.json',
-  'data/toc.json',
+  'data/books.json',
   'data/glossary.json',
   'icons/icon-192.png',
   'icons/icon-512.png',

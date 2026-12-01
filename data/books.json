@@ -1,0 +1,50 @@
+[
+  {
+    "id": "jekyll-hyde",
+    "titleEn": "Strange Case of Dr Jekyll and Mr Hyde",
+    "titleJa": "ジキル博士とハイド氏",
+    "subtitleJa": "ジキル博士とハイド氏の奇妙な事件",
+    "author": "ロバート・ルイス・スティーヴンソン",
+    "authorShort": "スティーヴンソン",
+    "year": 1886,
+    "gutenberg": 43,
+    "unit": "章",
+    "properNouns": ["Utterson", "Jekyll", "Hyde", "Lanyon", "Poole", "Enfield", "Guest", "Carew", "Bradshaw", "London", "Soho", "God"]
+  },
+  {
+    "id": "canterville",
+    "titleEn": "The Canterville Ghost",
+    "titleJa": "カンタヴィルの幽霊",
+    "subtitleJa": "カンタヴィルの幽霊",
+    "author": "オスカー・ワイルド",
+    "authorShort": "ワイルド",
+    "year": 1887,
+    "gutenberg": 14522,
+    "unit": "章",
+    "properNouns": ["Otis", "Hiram", "Canterville", "Cecil", "Cheshire", "Umney", "Simon", "Eleanore", "Lucretia", "Virginia", "Washington", "Dampier", "England", "America", "London", "God"]
+  },
+  {
+    "id": "bartleby",
+    "titleEn": "Bartleby, the Scrivener: A Story of Wall-Street",
+    "titleJa": "書記バートルビー",
+    "subtitleJa": "書記バートルビー――ウォール街の物語",
+    "author": "ハーマン・メルヴィル",
+    "authorShort": "メルヴィル",
+    "year": 1853,
+    "gutenberg": 11231,
+    "unit": "部",
+    "properNouns": ["Bartleby", "Turkey", "Nippers", "Ginger", "Nut", "Astor", "Wall", "Broadway", "Tombs", "Edwards", "Colt", "Adams", "Cicero", "Petra", "Carthage", "God"]
+  },
+  {
+    "id": "sleepy-hollow",
+    "titleEn": "The Legend of Sleepy Hollow",
+    "titleJa": "スリーピー・ホロウの伝説",
+    "subtitleJa": "スリーピー・ホロウの伝説",
+    "author": "ワシントン・アーヴィング",
+    "authorShort": "アーヴィング",
+    "year": 1820,
+    "gutenberg": 41,
+    "unit": "部",
+    "properNouns": ["Ichabod", "Crane", "Katrina", "Van", "Tassel", "Baltus", "Balt", "Brom", "Bones", "Hans", "Ripper", "Gunpowder", "Daredevil", "Hudson", "Tarry", "Tappan", "Hessian", "Mather", "Brouwer", "Knickerbocker", "Sleepy", "Hollow", "Dutch", "God"]
+  }
+]

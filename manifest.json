@@ -1,7 +1,7 @@
 {
   "name": "英米古典 対訳",
   "short_name": "英米古典",
-  "description": "英米の古典4作品の英文と日本語訳を段落ごとに読む対訳アプリ",
+  "description": "英米の古典7作品の英文と日本語訳を段落ごとに読む対訳アプリ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

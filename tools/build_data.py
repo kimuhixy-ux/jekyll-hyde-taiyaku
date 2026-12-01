@@ -77,6 +77,45 @@ BOOKS = {
             ('=POSTSCRIPT.', 'Postscript', '追記'),
         ],
     },
+    'usher': {
+        'src': 'source/usher/pg932.txt',
+        'startAfter': 'The Fall of the House of Usher',
+        'chapters': [
+            ('>Son coeur est un luth', 'The Arrival', '屋敷に着く'),
+            ('>Upon my entrance, Usher rose', 'Roderick and Madeline', 'ロデリックとマデライン'),
+            ('>I shall ever bear about me', 'The Haunted Palace', '魔の宮殿'),
+            ('>Our books--the books', 'The Entombment', '仮の埋葬'),
+            ('>And now, some days of bitter grief', 'The Night of the Storm', '嵐の夜'),
+            ('>The antique volume which I had taken up', 'The Mad Trist', '「狂える会合」'),
+        ],
+    },
+    'yellow-wallpaper': {
+        'src': 'source/yellow-wallpaper/pg1952.txt',
+        'startAfter': 'By Charlotte Perkins Gilman',
+        'chapters': [
+            ('>It is very seldom that mere ordinary people', 'The Colonial Mansion', '植民地時代の屋敷'),
+            ('>We have been here two weeks', 'Two Weeks Later', '二週間後'),
+            ('>Well, the Fourth of July is over!', 'After the Fourth of July', '独立記念日のあと'),
+            ('>I don’t know why I should write this.', 'The Woman Behind the Pattern', '模様の奥の女'),
+            ('>On a pattern like this, by daylight', 'The Yellow Smell', '黄色いにおい'),
+            ('>I really have discovered something at last.', 'The Creeping Woman', '這う女'),
+            ('>Hurrah! This is the last day', 'The Last Day', '最後の日'),
+        ],
+    },
+    'speckled-band': {
+        'src': 'source/speckled-band/speckled-band.txt',
+        'startAfter': 'VIII. THE ADVENTURE OF THE SPECKLED BAND',
+        'chapters': [
+            ('>On glancing over my notes', 'A Client at Dawn', '早朝の依頼人'),
+            ('>“My name is Helen Stoner', 'Helen Stoner’s Story', 'ヘレン・ストーナーの話'),
+            ('>“I could not sleep that night.', 'The Speckled Band', '「まだらの紐」'),
+            ('>“And what do you think of it all, Watson?”', 'Dr. Grimesby Roylott', 'グリムズビー・ロイロット博士'),
+            ('>At Waterloo we were fortunate', 'Stoke Moran', 'ストーク・モラン屋敷'),
+            ('>I had never seen my friend’s face so grim', 'At the Crown Inn', 'クラウン亭にて'),
+            ('>About nine o’clock the light among the trees', 'The Vigil', '闇の中の寝ずの番'),
+            ('>Such are the true facts', 'The Solution', '事件の真相'),
+        ],
+    },
 }
 
 

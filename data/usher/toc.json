@@ -1,0 +1,44 @@
+[
+ {
+  "no": 1,
+  "titleEn": "The Arrival",
+  "titleJa": "屋敷に着く",
+  "paragraphs": 8,
+  "words": 1547
+ },
+ {
+  "no": 2,
+  "titleEn": "Roderick and Madeline",
+  "titleJa": "ロデリックとマデライン",
+  "paragraphs": 8,
+  "words": 1289
+ },
+ {
+  "no": 3,
+  "titleEn": "The Haunted Palace",
+  "titleJa": "魔の宮殿",
+  "paragraphs": 16,
+  "words": 1084
+ },
+ {
+  "no": 4,
+  "titleEn": "The Entombment",
+  "titleJa": "仮の埋葬",
+  "paragraphs": 4,
+  "words": 693
+ },
+ {
+  "no": 5,
+  "titleEn": "The Night of the Storm",
+  "titleJa": "嵐の夜",
+  "paragraphs": 6,
+  "words": 851
+ },
+ {
+  "no": 6,
+  "titleEn": "The Mad Trist",
+  "titleJa": "「狂える会合」",
+  "paragraphs": 15,
+  "words": 1594
+ }
+]

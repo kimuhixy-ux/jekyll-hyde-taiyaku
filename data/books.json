@@ -46,5 +46,41 @@
     "gutenberg": 41,
     "unit": "部",
     "properNouns": ["Ichabod", "Crane", "Katrina", "Van", "Tassel", "Baltus", "Balt", "Brom", "Bones", "Hans", "Ripper", "Gunpowder", "Daredevil", "Hudson", "Tarry", "Tappan", "Hessian", "Mather", "Brouwer", "Knickerbocker", "Sleepy", "Hollow", "Dutch", "God"]
+  },
+  {
+    "id": "usher",
+    "titleEn": "The Fall of the House of Usher",
+    "titleJa": "アッシャー家の崩壊",
+    "subtitleJa": "アッシャー家の崩壊",
+    "author": "エドガー・アラン・ポー",
+    "authorShort": "ポー",
+    "year": 1839,
+    "gutenberg": 932,
+    "unit": "部",
+    "properNouns": ["Usher", "Roderick", "Madeline", "Ethelred", "Launcelot", "Canning", "Mad", "Trist", "Weber", "Fuseli", "God"]
+  },
+  {
+    "id": "yellow-wallpaper",
+    "titleEn": "The Yellow Wallpaper",
+    "titleJa": "黄色い壁紙",
+    "subtitleJa": "黄色い壁紙",
+    "author": "シャーロット・パーキンズ・ギルマン",
+    "authorShort": "ギルマン",
+    "year": 1892,
+    "gutenberg": 1952,
+    "unit": "部",
+    "properNouns": ["John", "Jennie", "Jane", "Mary", "Julia", "Henry", "Nellie", "Weir", "Mitchell", "God"]
+  },
+  {
+    "id": "speckled-band",
+    "titleEn": "The Adventure of the Speckled Band",
+    "titleJa": "まだらの紐",
+    "subtitleJa": "まだらの紐（シャーロック・ホームズの冒険より）",
+    "author": "アーサー・コナン・ドイル",
+    "authorShort": "コナン・ドイル",
+    "year": 1892,
+    "gutenberg": 1661,
+    "unit": "部",
+    "properNouns": ["Holmes", "Watson", "Sherlock", "Helen", "Stoner", "Julia", "Roylott", "Grimesby", "Stoke", "Moran", "Leatherhead", "Waterloo", "Surrey", "India", "Calcutta", "Harrow", "Armitage", "Percy", "Farintosh", "Hudson", "Crane", "Westphail", "Honoria", "Crown", "God"]
   }
 ]

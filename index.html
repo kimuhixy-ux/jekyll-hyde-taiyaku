@@ -27,6 +27,16 @@
 
   <main id="view"></main>
 
+  <!-- 右クリックした語の意味。確かめてから単語帳へ送る -->
+  <section id="wordPanel" class="word-panel" hidden>
+    <p id="panelWord" class="panel-word" lang="en"></p>
+    <div id="panelMeaning" class="panel-meaning"></div>
+    <div class="send-buttons">
+      <button type="button" id="panelSend" class="send-button">単語帳へ送る</button>
+      <button type="button" id="panelClose" class="clear-button">閉じる</button>
+    </div>
+  </section>
+
   <!-- 選んだ単語があるときだけ出す。単語帳アプリへはクリップボードで渡す -->
   <section id="sendBar" class="send-bar" hidden>
     <p id="sendMessage" class="send-message" role="status"></p>
@@ -50,12 +60,13 @@
           <li>「英文」は英文だけを表示します。まず自力で読みたいときに。</li>
           <li>「訳を隠す」は訳を伏せて表示し、タップした段落だけ訳が開きます。</li>
           <li>読んでいた章と位置は自動で覚えます。</li>
-          <li>英文の単語をダブルクリックで選び、右クリックすると単語帳へ送る分としてコピーされます。単語帳アプリの「文型クイズ・対訳から取りこむ」で登録できます。</li>
+          <li>英文の単語をダブルクリックで選んで右クリックすると意味が出ます。「単語帳へ送る」で意味ごとコピーされます。単語帳アプリの「文型クイズ・対訳から取りこむ」で登録できます。</li>
         </ul>
       </section>
       <footer class="credits">
         <p>英文：Project Gutenberg 電子テキスト #43（パブリックドメイン）。</p>
         <p>日本語訳：このアプリのための新訳です。〔 〕は訳注です。</p>
+        <p>単語の意味：EJDict（kujirahand、パブリックドメイン CC0）。人名などは補足しています。</p>
       </footer>
     </section>
   </template>

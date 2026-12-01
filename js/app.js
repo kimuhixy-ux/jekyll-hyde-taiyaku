@@ -197,13 +197,14 @@ function normalizeWord(word) {
   return /^[A-Z][a-z’'-]*$/.test(word) && !isProperNoun ? word.toLowerCase() : word;
 }
 
-function addPickedWord(word, p, where) {
+function addPickedWord(word, p, where, meaning) {
   const words = loadPickedWords();
   if (words.some((w) => w.word.toLowerCase() === word.toLowerCase())) return false;
   const plainEn = p.en.replace(/_/g, '');
   const { sentence, isWhole } = findSentence(plainEn, word);
   words.push({
     word,
+    meaning,
     sentence,
     // 訳は段落単位なので、段落が1文のときだけ添える（1文に長い段落訳が付くと対応がずれる）
     translation: isWhole ? p.ja.replace(/_/g, '') : '',
@@ -220,8 +221,44 @@ function handleWordMenu(e, en, p, where) {
   const match = selection.toString().match(/[A-Za-zÀ-ÿæœ]+(?:[’'-][A-Za-zÀ-ÿæœ]+)*/);
   if (!match) return;
   e.preventDefault();
-  const word = normalizeWord(match[0]);
-  const added = addPickedWord(word, p, where);
+  showWordPanel(normalizeWord(match[0]), p, where);
+}
+
+let glossary = null;
+let panelTarget = null;
+
+// 辞書は1MBを超えるので、最初に右クリックしたときに初めて読む
+async function loadGlossary() {
+  if (glossary) return glossary;
+  try {
+    glossary = await (await fetch('data/glossary.json')).json();
+  } catch {
+    return {};
+  }
+  return glossary;
+}
+
+// 変化形は元の語の意味も並べる（drank なら drink の意味も出す）
+async function showWordPanel(word, p, where) {
+  const entries = (await loadGlossary())[word.toLowerCase().replace(/’/g, "'")] || [];
+  const box = document.getElementById('panelMeaning');
+  box.replaceChildren();
+  entries.forEach((entry) => {
+    const line = el('p', '', '');
+    line.append(el('span', 'panel-head', entry.head), `　${entry.meaning}`);
+    box.append(line);
+  });
+  if (entries.length === 0) box.append(el('p', '', '辞書に見つかりませんでした。意味は単語帳で書き足せます。'));
+  const meaning = entries.map((entry) => `${entry.head}：${entry.meaning}`).join(' ／ ');
+  panelTarget = { word, p, where, meaning };
+  document.getElementById('panelWord').textContent = word;
+  document.getElementById('wordPanel').hidden = false;
+}
+
+function sendPanelWord() {
+  const { word, p, where, meaning } = panelTarget;
+  const added = addPickedWord(word, p, where, meaning);
+  document.getElementById('wordPanel').hidden = true;
   // クリップボードは上書きされるので、毎回それまでに選んだ語をまとめてコピーする
   handleSendWords(added ? `「${word}」を追加。` : `「${word}」は追加済み。`);
 }
@@ -285,6 +322,10 @@ async function init() {
   backButton.addEventListener('click', () => { location.hash = ''; });
   document.getElementById('sendButton').addEventListener('click', () => handleSendWords());
   document.getElementById('clearButton').addEventListener('click', clearPickedWords);
+  document.getElementById('panelSend').addEventListener('click', sendPanelWord);
+  document.getElementById('panelClose').addEventListener('click', () => {
+    document.getElementById('wordPanel').hidden = true;
+  });
   updateSendBar();
   syncBarHeight();
   window.addEventListener('resize', syncBarHeight);

@@ -1,0 +1,281 @@
+:root {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --text: #2a2622;
+  --muted: #776d62;
+  --line: #e2d9c8;
+  --accent: #7a2e2a;
+  --ja-bg: #f1ebdf;
+  --bar-h: 104px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;
+    --surface: #24221f;
+    --text: #e9e3d8;
+    --muted: #a39a8e;
+    --line: #3a3631;
+    --accent: #e08a7e;
+    --ja-bg: #2c2925;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 上部バーは固定。ノッチ端末で隠れないよう safe-area 分だけ内側へ寄せる */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 12px) 8px calc(env(safe-area-inset-left) + 12px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.bar-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-switch {
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mode-switch button {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  background: none;
+  font-size: 15px;
+}
+
+.mode-switch button + button {
+  border-left: 1px solid var(--line);
+}
+
+.mode-switch button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(var(--bar-h) + env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 32px) calc(env(safe-area-inset-left) + 16px);
+}
+
+/* 目次 */
+.book-title {
+  margin: 8px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.book-sub {
+  margin: 4px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.resume-button {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.chapter-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-list button {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.chapter-en {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+}
+
+.chapter-ja {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.howto h2 {
+  margin: 24px 0 4px;
+  font-size: 16px;
+}
+
+.howto ul {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 14px;
+}
+
+.credits {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.credits p {
+  margin: 2px 0;
+}
+
+/* 本文 */
+.chapter-head {
+  margin: 8px 0 16px;
+}
+
+.chapter-head h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.chapter-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+}
+
+.para {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.para-no {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.para-en {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.para-ja {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ja-bg);
+  font-size: 15px;
+}
+
+.para-ja em {
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* 英文のみ: 訳を出さない */
+body[data-mode='en'] .para-ja {
+  display: none;
+}
+
+/* 訳を隠す: タップ（.open）した段落だけ訳を見せる */
+body[data-mode='hide'] .para {
+  cursor: pointer;
+}
+
+body[data-mode='hide'] .para:not(.open) .para-ja {
+  color: transparent;
+  user-select: none;
+}
+
+body[data-mode='hide'] .para:not(.open) .para-ja::before {
+  content: 'タップして訳を表示';
+  position: absolute;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+body[data-mode='hide'] .para-ja {
+  position: relative;
+  max-height: none;
+}
+
+body[data-mode='hide'] .para:not(.open) .para-ja {
+  max-height: 2.5em;
+  overflow: hidden;
+}
+
+.chapter-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.chapter-nav button {
+  flex: 1;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.message {
+  color: var(--muted);
+}

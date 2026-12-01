@@ -1,0 +1,61 @@
+// データやコードを更新したら必ず番号を上げる（上げ忘れると端末に古い版が残る）
+const CACHE_NAME = 'jekyll-hyde-taiyaku-v1';
+
+const CHAPTER_FILES = Array.from({ length: 10 }, (_, i) => `data/ch${String(i + 1).padStart(2, '0')}.json`);
+
+const PRECACHE = [
+  './',
+  'index.html',
+  'css/style.css',
+  'js/app.js',
+  'manifest.json',
+  'data/toc.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  ...CHAPTER_FILES,
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+  );
+  self.clients.claim();
+});
+
+// 訳の修正をすぐ届けたいので HTML と JSON は network-first、それ以外は cache-first
+function isNetworkFirst(request) {
+  const url = new URL(request.url);
+  return request.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.json');
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const res = await fetch(request);
+    if (res.ok) cache.put(request, res.clone());
+    return res;
+  } catch {
+    return (await cache.match(request, { ignoreSearch: true })) || Response.error();
+  }
+}
+
+async function cacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+  const res = await fetch(request);
+  if (res.ok) {
+    const cache = await caches.open(CACHE_NAME);
+    cache.put(request, res.clone());
+  }
+  return res;
+}
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== location.origin) return;
+  event.respondWith(isNetworkFirst(event.request) ? networkFirst(event.request) : cacheFirst(event.request));
+});

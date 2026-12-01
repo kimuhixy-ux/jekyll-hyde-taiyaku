@@ -1,0 +1,159 @@
+{
+ "no": 5,
+ "titleEn": "INCIDENT OF THE LETTER",
+ "titleJa": "手紙の一件",
+ "paragraphs": [
+  {
+   "en": "It was late in the afternoon, when Mr. Utterson found his way to Dr. Jekyll’s door, where he was at once admitted by Poole, and carried down by the kitchen offices and across a yard which had once been a garden, to the building which was indifferently known as the laboratory or dissecting rooms. The doctor had bought the house from the heirs of a celebrated surgeon; and his own tastes being rather chemical than anatomical, had changed the destination of the block at the bottom of the garden. It was the first time that the lawyer had been received in that part of his friend’s quarters; and he eyed the dingy, windowless structure with curiosity, and gazed round with a distasteful sense of strangeness as he crossed the theatre, once crowded with eager students and now lying gaunt and silent, the tables laden with chemical apparatus, the floor strewn with crates and littered with packing straw, and the light falling dimly through the foggy cupola. At the further end, a flight of stairs mounted to a door covered with red baize; and through this, Mr. Utterson was at last received into the doctor’s cabinet. It was a large room fitted round with glass presses, furnished, among other things, with a cheval-glass and a business table, and looking out upon the court by three dusty windows barred with iron. The fire burned in the grate; a lamp was set lighted on the chimney shelf, for even in the houses the fog began to lie thickly; and there, close up to the warmth, sat Dr. Jekyll, looking deathly sick. He did not rise to meet his visitor, but held out a cold hand and bade him welcome in a changed voice.",
+   "ja": "アタスン氏がジキル博士の家の扉にたどり着いたのは、午後も遅くなってからだった。プールがすぐに彼を中へ通し、台所や配膳室のわきを抜け、かつては庭だった中庭を横切って、研究所とも解剖室とも区別なく呼ばれている建物へと案内した。博士はこの家を、ある有名な外科医の相続人たちから買い取ったのだった。そして博士自身の好みは解剖学よりもむしろ化学のほうにあったので、庭の奥にあるこの棟の用途を変えたのである。弁護士が友人の住まいのこの部分に通されたのは、これがはじめてだった。彼はうす汚れた窓のない建物を好奇の目で眺めた。かつては熱心な学生でいっぱいだったが、いまはがらんとして静まりかえっている階段教室を横切りながら、彼は不快な違和感とともにあたりを見まわした。テーブルには化学の器具が山と積まれ、床には木箱が散らばり、梱包用の藁が散乱し、霧にかすむ丸屋根の天窓から、光がぼんやりと落ちていた。いちばん奥には階段があって、赤い粗ラシャを張った扉へと続いていた。この扉を通って、アタスン氏はようやく博士の私室へ迎え入れられた。それは広い部屋で、周囲にはガラス戸の戸棚が並び、ほかの家具に混じって姿見と事務机がしつらえてあった。そして鉄格子のはまった三つの埃っぽい窓から中庭が見渡せた。暖炉には火が燃えていた。家の中にまで霧が濃く立ちこめはじめていたので、マントルピースの上にはランプがともしてあった。そしてそこに、暖かさのすぐそばに、ジキル博士が死人のように具合の悪そうな顔で座っていた。彼は客を迎えるために立ち上がりはせず、冷たい手を差し出して、変わってしまった声で歓迎の言葉を述べた。"
+  },
+  {
+   "en": "“And now,” said Mr. Utterson, as soon as Poole had left them, “you have heard the news?”",
+   "ja": "「それで」とアタスン氏は、プールが立ち去るとすぐに言った。「知らせは聞いたかね？」"
+  },
+  {
+   "en": "The doctor shuddered. “They were crying it in the square,” he said. “I heard them in my dining-room.”",
+   "ja": "博士は身震いした。「広場で呼び売りしていたよ」と彼は言った。「食堂にいて聞こえたんだ」"
+  },
+  {
+   "en": "“One word,” said the lawyer. “Carew was my client, but so are you, and I want to know what I am doing. You have not been mad enough to hide this fellow?”",
+   "ja": "「ひと言だけ」と弁護士は言った。「カルーはわたしの依頼人だった。だがきみもそうだ。だから自分が何をしているのか知っておきたいのだ。まさか、あの男をかくまうほど正気を失ってはいないだろうね？」"
+  },
+  {
+   "en": "“Utterson, I swear to God,” cried the doctor, “I swear to God I will never set eyes on him again. I bind my honour to you that I am done with him in this world. It is all at an end. And indeed he does not want my help; you do not know him as I do; he is safe, he is quite safe; mark my words, he will never more be heard of.”",
+   "ja": "「アタスン、神に誓う」と博士は叫んだ。「神に誓って、二度とやつには会わない。名誉にかけて約束する、この世でやつとはもう縁を切った。すべておしまいなんだ。それに実際、やつはわたしの助けなど求めていない。きみはわたしほどやつのことを知らないんだ。やつは安全だ、まったく安全なんだよ。わたしの言うことをよく覚えておいてくれ。やつの噂はもう二度と聞かれないだろう」"
+  },
+  {
+   "en": "The lawyer listened gloomily; he did not like his friend’s feverish manner. “You seem pretty sure of him,” said he; “and for your sake, I hope you may be right. If it came to a trial, your name might appear.”",
+   "ja": "弁護士は暗い気持ちで聞いていた。友人の熱に浮かされたような様子が気に入らなかった。「ずいぶん彼のことに確信があるようだね」と彼は言った。「きみのために、そのとおりであってほしいものだ。もし裁判になれば、きみの名前が出るかもしれないのだから」"
+  },
+  {
+   "en": "“I am quite sure of him,” replied Jekyll; “I have grounds for certainty that I cannot share with any one. But there is one thing on which you may advise me. I have—I have received a letter; and I am at a loss whether I should show it to the police. I should like to leave it in your hands, Utterson; you would judge wisely, I am sure; I have so great a trust in you.”",
+   "ja": "「やつのことは確信している」とジキルは答えた。「確信するだけの根拠があるんだが、それは誰にも話せない。だが、ひとつきみに助言してもらいたいことがある。わたしは――手紙を受け取ったんだ。それを警察に見せるべきかどうか、途方に暮れている。きみの手に預けたいのだよ、アタスン。きみならきっと賢明に判断してくれるだろう。わたしはきみをとても信頼しているんだ」"
+  },
+  {
+   "en": "“You fear, I suppose, that it might lead to his detection?” asked the lawyer.",
+   "ja": "「それが、彼が見つかるきっかけになるのを恐れているのだろうね？」と弁護士は尋ねた。"
+  },
+  {
+   "en": "“No,” said the other. “I cannot say that I care what becomes of Hyde; I am quite done with him. I was thinking of my own character, which this hateful business has rather exposed.”",
+   "ja": "「いや」と相手は言った。「ハイドがどうなろうと、気にかけているとは言えない。やつとはすっかり縁を切ったんだ。わたしが考えていたのは自分自身の評判のことだ。このいまわしい事件のせいで、それがかなり危うくなっているからね」"
+  },
+  {
+   "en": "Utterson ruminated awhile; he was surprised at his friend’s selfishness, and yet relieved by it. “Well,” said he, at last, “let me see the letter.”",
+   "ja": "アタスンはしばらく考えこんだ。友人の身勝手さに驚いたが、同時にそれでほっともした。「では」と彼はとうとう言った。「その手紙を見せてくれたまえ」"
+  },
+  {
+   "en": "The letter was written in an odd, upright hand and signed “Edward Hyde”: and it signified, briefly enough, that the writer’s benefactor, Dr. Jekyll, whom he had long so unworthily repaid for a thousand generosities, need labour under no alarm for his safety, as he had means of escape on which he placed a sure dependence. The lawyer liked this letter well enough; it put a better colour on the intimacy than he had looked for; and he blamed himself for some of his past suspicions.",
+   "ja": "手紙は奇妙な直立した筆跡で書かれ、「エドワード・ハイド」と署名されていた。そこにはかなり簡潔に、書き手の恩人であるジキル博士――数えきれないほどの寛大な行いに、書き手は長いあいだまことに恩知らずな報い方をしてきた――は、書き手の安全について何も心配する必要はない、なぜなら書き手には確実に頼れる逃亡の手段があるからだ、と記されていた。弁護士はこの手紙をかなり気に入った。二人の親密な関係を、予想していたよりもよい色合いで見せてくれたからである。そして彼は、過去に抱いたいくつかの疑いについて自分を責めた。"
+  },
+  {
+   "en": "“Have you the envelope?” he asked.",
+   "ja": "「封筒はあるかね？」と彼は尋ねた。"
+  },
+  {
+   "en": "“I burned it,” replied Jekyll, “before I thought what I was about. But it bore no postmark. The note was handed in.”",
+   "ja": "「燃やしてしまった」とジキルは答えた。「何をしているのか考えもしないうちにね。だが消印はなかったよ。手紙は直接届けられたんだ」"
+  },
+  {
+   "en": "“Shall I keep this and sleep upon it?” asked Utterson.",
+   "ja": "「これはわたしが預かって、ひと晩考えてもいいかね？」とアタスンは尋ねた。"
+  },
+  {
+   "en": "“I wish you to judge for me entirely,” was the reply. “I have lost confidence in myself.”",
+   "ja": "「何もかもきみに判断してほしい」というのが答えだった。「わたしは自分に自信をなくしてしまったんだ」"
+  },
+  {
+   "en": "“Well, I shall consider,” returned the lawyer. “And now one word more: it was Hyde who dictated the terms in your will about that disappearance?”",
+   "ja": "「では、考えてみよう」と弁護士は答えた。「それから、もうひと言だけ。きみの遺言書の、あの失踪に関する条項を指図したのは、ハイドだったのだね？」"
+  },
+  {
+   "en": "The doctor seemed seized with a qualm of faintness; he shut his mouth tight and nodded.",
+   "ja": "博士は気が遠くなるような不快感に襲われたようだった。口をきつく閉じて、うなずいた。"
+  },
+  {
+   "en": "“I knew it,” said Utterson. “He meant to murder you. You had a fine escape.”",
+   "ja": "「そうだと思った」とアタスンは言った。「やつはきみを殺すつもりだったのだ。きみは危ういところで逃れたのだよ」"
+  },
+  {
+   "en": "“I have had what is far more to the purpose,” returned the doctor solemnly: “I have had a lesson—O God, Utterson, what a lesson I have had!” And he covered his face for a moment with his hands.",
+   "ja": "「わたしが得たのは、それよりはるかに肝心なものだ」と博士は厳粛に答えた。「教訓を得たんだ――ああ、アタスン、なんという教訓だったことか！」 そして彼は一瞬、両手で顔を覆った。"
+  },
+  {
+   "en": "On his way out, the lawyer stopped and had a word or two with Poole. “By the bye,” said he, “there was a letter handed in to-day: what was the messenger like?” But Poole was positive nothing had come except by post; “and only circulars by that,” he added.",
+   "ja": "帰りがけに、弁護士は立ち止まってプールとひと言ふた言話した。「ところで」と彼は言った。「今日、手紙が一通届けられたそうだが、使いの者はどんな様子だったかね？」 だがプールは、郵便のほかには何も来ていないと断言した。「それも広告のちらしばかりでございます」と彼は付け加えた。"
+  },
+  {
+   "en": "This news sent off the visitor with his fears renewed. Plainly the letter had come by the laboratory door; possibly, indeed, it had been written in the cabinet; and if that were so, it must be differently judged, and handled with the more caution. The newsboys, as he went, were crying themselves hoarse along the footways: “Special edition. Shocking murder of an M.P.” That was the funeral oration of one friend and client; and he could not help a certain apprehension lest the good name of another should be sucked down in the eddy of the scandal. It was, at least, a ticklish decision that he had to make; and self-reliant as he was by habit, he began to cherish a longing for advice. It was not to be had directly; but perhaps, he thought, it might be fished for.",
+   "ja": "この知らせは、客の恐れを新たにして送り出した。明らかに、手紙は研究所の扉から来たのだ。いや、ひょっとすると私室で書かれたのかもしれない。もしそうなら、それは違ったふうに判断しなければならないし、いっそう慎重に扱わなければならない。歩いていくと、新聞売りの少年たちが歩道で声をからして叫んでいた。「号外。国会議員の衝撃的な殺人」。それはひとりの友人であり依頼人である人への弔辞だった。そして彼は、もうひとりの友人の名声がこの醜聞の渦に吸いこまれはしないかという、ある種の不安を禁じえなかった。少なくとも、彼が下さねばならないのは、扱いのむずかしい決断だった。そして、ふだんは自分を頼みとする人間だったが、助言がほしいと切に思いはじめた。それを直接得ることはできなかった。だが、それとなく探り出すことならできるかもしれない、と彼は考えた。"
+  },
+  {
+   "en": "Presently after, he sat on one side of his own hearth, with Mr. Guest, his head clerk, upon the other, and midway between, at a nicely calculated distance from the fire, a bottle of a particular old wine that had long dwelt unsunned in the foundations of his house. The fog still slept on the wing above the drowned city, where the lamps glimmered like carbuncles; and through the muffle and smother of these fallen clouds, the procession of the town’s life was still rolling in through the great arteries with a sound as of a mighty wind. But the room was gay with firelight. In the bottle the acids were long ago resolved; the imperial dye had softened with time, as the colour grows richer in stained windows; and the glow of hot autumn afternoons on hillside vineyards, was ready to be set free and to disperse the fogs of London. Insensibly the lawyer melted. There was no man from whom he kept fewer secrets than Mr. Guest; and he was not always sure that he kept as many as he meant. Guest had often been on business to the doctor’s; he knew Poole; he could scarce have failed to hear of Mr. Hyde’s familiarity about the house; he might draw conclusions: was it not as well, then, that he should see a letter which put that mystery to rights? and above all since Guest, being a great student and critic of handwriting, would consider the step natural and obliging? The clerk, besides, was a man of counsel; he could scarce read so strange a document without dropping a remark; and by that remark Mr. Utterson might shape his future course.",
+   "ja": "まもなく、彼は自宅の暖炉の片側に座っていた。反対側には主任書記のゲスト氏がいた。そして二人のあいだには、火から巧みに計算した距離をおいて、長いあいだ家の土台で日の目を見ずに眠っていた、とっておきの古いワインの瓶が置かれていた。霧は、水底に沈んだような都会の上空にまだ翼を休めて眠っていて、そこでは街灯が紅玉のようにまたたいていた。そしてこの落ちてきた雲のくぐもった息苦しさを通して、町の生活の行列が、大きな動脈を通って、強い風のような音を立てていまも流れこんでいた。だが部屋は暖炉の火の光で華やいでいた。瓶の中では、酸はとうの昔にやわらぎ、ステンドグラスの色が年とともに深みを増すように、高貴な紫の色も時とともにやわらかくなっていた。そして丘の斜面のブドウ畑に照りつけた暑い秋の午後の輝きが、解き放たれてロンドンの霧を払う時を待っていた。いつのまにか弁護士の心はほぐれていった。ゲスト氏ほど、彼が秘密を持たない相手はいなかった。それに、つもりでいるほど多くの秘密を守れているのかどうか、彼自身いつも自信があるわけではなかった。ゲストはしばしば用事で博士の家を訪ねていた。プールのことも知っていた。ハイド氏があの家に親しく出入りしていることを耳にしていないはずがなかった。何か結論を引き出すかもしれない。それなら、その謎をきちんと解いてくれる手紙を彼が見ても、かまわないのではないか？ とりわけ、ゲストは筆跡の熱心な研究家で鑑定家だったから、そうすることを自然で親切な振る舞いと受け取るだろう。そのうえ、この書記は思慮深い男だった。これほど奇妙な書類を読んで、何かひと言もらさずにはいられないだろう。そしてそのひと言によって、アタスン氏は今後の方針を決められるかもしれなかった。"
+  },
+  {
+   "en": "“This is a sad business about Sir Danvers,” he said.",
+   "ja": "「サー・ダンヴァーズの件は痛ましいことだね」と彼は言った。"
+  },
+  {
+   "en": "“Yes, sir, indeed. It has elicited a great deal of public feeling,” returned Guest. “The man, of course, was mad.”",
+   "ja": "「ええ、まったくです。世間の感情をたいへんかきたてておりますね」とゲストは答えた。「犯人は、もちろん、狂っていたのでしょう」"
+  },
+  {
+   "en": "“I should like to hear your views on that,” replied Utterson. “I have a document here in his handwriting; it is between ourselves, for I scarce know what to do about it; it is an ugly business at the best. But there it is; quite in your way: a murderer’s autograph.”",
+   "ja": "「それについてきみの意見を聞きたいのだ」とアタスンは答えた。「ここにその男の筆跡の書類があってね。ここだけの話にしてほしい。どう扱ったものか、わたしにもよくわからないのだ。どう見てもいやな話だからね。だが、これがそうだ。まさにきみの得意分野だよ。殺人者の自筆だ」"
+  },
+  {
+   "en": "Guest’s eyes brightened, and he sat down at once and studied it with passion. “No sir,” he said: “not mad; but it is an odd hand.”",
+   "ja": "ゲストの目が輝いた。彼はすぐに座りこんで、熱心にそれを調べた。「いいえ」と彼は言った。「狂ってはおりません。ですが、奇妙な筆跡ですね」"
+  },
+  {
+   "en": "“And by all accounts a very odd writer,” added the lawyer.",
+   "ja": "「それに、誰に聞いても、ひどく奇妙な書き手なのだ」と弁護士は付け加えた。"
+  },
+  {
+   "en": "Just then the servant entered with a note.",
+   "ja": "ちょうどそのとき、召使が一通の手紙を持って入ってきた。"
+  },
+  {
+   "en": "“Is that from Dr. Jekyll, sir?” inquired the clerk. “I thought I knew the writing. Anything private, Mr. Utterson?”",
+   "ja": "「それはジキル博士からですか？」と書記は尋ねた。「筆跡に見覚えがあるような気がしましたので。何か私的なものでしょうか、アタスンさん？」"
+  },
+  {
+   "en": "“Only an invitation to dinner. Why? Do you want to see it?”",
+   "ja": "「晩餐への招待状にすぎないよ。なぜだね？ 見たいのかね？」"
+  },
+  {
+   "en": "“One moment. I thank you, sir;” and the clerk laid the two sheets of paper alongside and sedulously compared their contents. “Thank you, sir,” he said at last, returning both; “it’s a very interesting autograph.”",
+   "ja": "「少しだけ。ありがとうございます」 そして書記は二枚の紙を並べて置き、その中身を丹念に見比べた。「ありがとうございました」と彼はとうとう言い、両方を返した。「たいへん興味深い自筆ですね」"
+  },
+  {
+   "en": "There was a pause, during which Mr. Utterson struggled with himself. “Why did you compare them, Guest?” he inquired suddenly.",
+   "ja": "しばらく沈黙が続いた。そのあいだ、アタスン氏は自分自身と戦っていた。「なぜ見比べたのかね、ゲスト？」と彼は突然尋ねた。"
+  },
+  {
+   "en": "“Well, sir,” returned the clerk, “there’s a rather singular resemblance; the two hands are in many points identical: only differently sloped.”",
+   "ja": "「それがですね」と書記は答えた。「かなり珍しいほど似ているのです。二つの筆跡は多くの点で同一です。ただ傾きが違うだけで」"
+  },
+  {
+   "en": "“Rather quaint,” said Utterson.",
+   "ja": "「なかなか妙なことだね」とアタスンは言った。"
+  },
+  {
+   "en": "“It is, as you say, rather quaint,” returned Guest.",
+   "ja": "「おっしゃるとおり、なかなか妙なことです」とゲストは答えた。"
+  },
+  {
+   "en": "“I wouldn’t speak of this note, you know,” said the master.",
+   "ja": "「この手紙のことは口外しないでもらいたいのだがね」と主人は言った。"
+  },
+  {
+   "en": "“No, sir,” said the clerk. “I understand.”",
+   "ja": "「はい」と書記は言った。「心得ております」"
+  },
+  {
+   "en": "But no sooner was Mr. Utterson alone that night, than he locked the note into his safe, where it reposed from that time forward. “What!” he thought. “Henry Jekyll forge for a murderer!” And his blood ran cold in his veins.",
+   "ja": "だがその夜、ひとりになるやいなや、アタスン氏はその手紙を金庫にしまって鍵をかけた。手紙はそれ以来ずっとそこに眠ることになった。「なんということだ！」と彼は思った。「ヘンリー・ジキルが殺人者のために偽造をするとは！」 そして彼の血管の中で血が凍りついた。"
+  }
+ ]
+}

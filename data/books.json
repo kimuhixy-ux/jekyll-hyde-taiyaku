@@ -82,5 +82,41 @@
     "gutenberg": 1661,
     "unit": "部",
     "properNouns": ["Holmes", "Watson", "Sherlock", "Helen", "Stoner", "Julia", "Roylott", "Grimesby", "Stoke", "Moran", "Leatherhead", "Waterloo", "Surrey", "India", "Calcutta", "Harrow", "Armitage", "Percy", "Farintosh", "Hudson", "Crane", "Westphail", "Honoria", "Crown", "God"]
+  },
+  {
+    "id": "owl-creek",
+    "titleEn": "An Occurrence at Owl Creek Bridge",
+    "titleJa": "アウル・クリーク橋の出来事",
+    "subtitleJa": "アウル・クリーク橋の出来事",
+    "author": "アンブローズ・ビアス",
+    "authorShort": "ビアス",
+    "year": 1890,
+    "gutenberg": 375,
+    "unit": "部",
+    "properNouns": ["Peyton", "Farquhar", "Owl", "Creek", "Alabama", "Corinth", "Yanks", "Niagara", "God"]
+  },
+  {
+    "id": "gift-of-the-magi",
+    "titleEn": "The Gift of the Magi",
+    "titleJa": "賢者の贈り物",
+    "subtitleJa": "賢者の贈り物",
+    "author": "O・ヘンリー",
+    "authorShort": "O・ヘンリー",
+    "year": 1905,
+    "gutenberg": 7256,
+    "unit": "部",
+    "properNouns": ["Della", "Dell", "Jim", "James", "Dillingham", "Young", "Sofronie", "Sheba", "Solomon", "Broadway", "Coney", "Christmas", "God"]
+  },
+  {
+    "id": "monkeys-paw",
+    "titleEn": "The Monkey's Paw",
+    "titleJa": "猿の手",
+    "subtitleJa": "猿の手",
+    "author": "W・W・ジェイコブズ",
+    "authorShort": "ジェイコブズ",
+    "year": 1902,
+    "gutenberg": 12122,
+    "unit": "章",
+    "properNouns": ["White", "Herbert", "Morris", "Laburnam", "Maw", "Meggins", "India", "God"]
   }
 ]

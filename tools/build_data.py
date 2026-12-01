@@ -116,6 +116,35 @@ BOOKS = {
             ('>Such are the true facts', 'The Solution', '事件の真相'),
         ],
     },
+    'owl-creek': {
+        'src': 'source/owl-creek/pg375.txt',
+        'startAfter': 'THE MILLENNIUM FULCRUM EDITION, 1988',
+        # 第III節は長いので、川を逃れて森を歩き出すところで二つに分ける
+        'chapters': [
+            ('=I', 'The Bridge', '橋の上で'),
+            ('=II', 'Peyton Farquhar', 'ペイトン・ファーカー'),
+            ('=III', 'The Fall', '落下'),
+            ('>All that day he traveled', 'The Way Home', '家路'),
+        ],
+    },
+    'gift-of-the-magi': {
+        'src': 'source/gift-of-the-magi/pg7256.txt',
+        'startAfter': 'by O. Henry',
+        'chapters': [
+            ('>One dollar and eighty-seven cents.', 'One Dollar and Eighty-Seven Cents', '一ドル八十七セント'),
+            ('>Where she stopped the sign read', 'Twenty Dollars', '二十ドル'),
+            ('>The door opened and Jim stepped in', 'The Gifts', '贈り物'),
+        ],
+    },
+    'monkeys-paw': {
+        'src': 'source/monkeys-paw/pg12122.txt',
+        'startAfter': 'THE MONKEY’S PAW',
+        'chapters': [
+            ('=I.', 'The Visitor from India', 'インド帰りの客'),
+            ('=II.', 'Two Hundred Pounds', '二百ポンド'),
+            ('=III.', 'The Third Wish', '三つ目の願い'),
+        ],
+    },
 }
 
 

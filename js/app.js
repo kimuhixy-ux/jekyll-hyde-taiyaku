@@ -84,18 +84,11 @@ function renderToc() {
 function buildParagraph(p, index, chNo) {
   const box = el('article', 'para');
   box.id = `p${index + 1}`;
-  const head = el('div', 'para-head');
-  const pick = el('button', 'pick-toggle', '単語を選ぶ');
-  pick.type = 'button';
-  pick.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toggleWordChips(box, p, { chNo, paraNo: index + 1 });
-  });
-  head.append(el('span', 'para-no', `¶ ${index + 1}`), pick);
-  box.append(head);
+  box.append(el('div', 'para-no', `¶ ${index + 1}`));
   const en = el('p', 'para-en');
   en.lang = 'en';
   appendRichText(en, p.en);
+  en.addEventListener('contextmenu', (e) => handleWordMenu(e, en, p, { chNo, paraNo: index + 1 }));
   const ja = el('p', 'para-ja');
   appendRichText(ja, p.ja);
   box.append(en, ja);
@@ -191,18 +184,6 @@ function savePickedWords(words) {
   updateSendBar();
 }
 
-// I’m や well-known のような語は1語として残し、同じ語は1回だけ並べる
-function splitWords(text) {
-  const words = text.match(/[A-Za-zÀ-ÿæœ]+(?:[’'-][A-Za-zÀ-ÿæœ]+)*/g) || [];
-  const seen = new Set();
-  return words.filter((w) => {
-    const key = w.toLowerCase();
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
 // 段落が長いと例文として読みにくいので、その語を含む1文だけを切り出す
 function findSentence(text, word) {
   const sentences = text.split(/(?<=[.!?;:—])\s+(?=[“"‘A-Z])/);
@@ -210,14 +191,15 @@ function findSentence(text, word) {
   return { sentence: sentences.find((s) => pattern.test(s)) || text, isWhole: sentences.length === 1 };
 }
 
-function togglePickedWord(word, p, where) {
+// 文頭の大文字は辞書の見出しに合わせて小文字にする。人名・地名は大文字のまま残す
+function normalizeWord(word) {
+  const isProperNoun = /^(Utterson|Jekyll|Hyde|Lanyon|Poole|Enfield|Guest|Carew|Bradshaw|London|Soho|God)/.test(word);
+  return /^[A-Z][a-z’'-]*$/.test(word) && !isProperNoun ? word.toLowerCase() : word;
+}
+
+function addPickedWord(word, p, where) {
   const words = loadPickedWords();
-  const i = words.findIndex((w) => w.word.toLowerCase() === word.toLowerCase());
-  if (i >= 0) {
-    words.splice(i, 1);
-    savePickedWords(words);
-    return false;
-  }
+  if (words.some((w) => w.word.toLowerCase() === word.toLowerCase())) return false;
   const plainEn = p.en.replace(/_/g, '');
   const { sentence, isWhole } = findSentence(plainEn, word);
   words.push({
@@ -231,28 +213,17 @@ function togglePickedWord(word, p, where) {
   return true;
 }
 
-function toggleWordChips(box, p, where) {
-  const existing = box.querySelector('.word-chips');
-  if (existing) {
-    existing.remove();
-    return;
-  }
-  const picked = new Set(loadPickedWords().map((w) => w.word.toLowerCase()));
-  const wrap = el('div', 'word-chips');
-  wrap.addEventListener('click', (e) => e.stopPropagation());
-  splitWords(p.en.replace(/_/g, '')).forEach((word) => {
-    // 固有名詞と区別するため、大文字で始まる語は文頭以外ならそのまま残す
-    const entry = /^[A-Z][a-z’'-]*$/.test(word) && !/^(Utterson|Jekyll|Hyde|Lanyon|Poole|Enfield|Guest|Carew|Bradshaw|London|Soho|God)/.test(word)
-      ? word.toLowerCase() : word;
-    const chip = el('button', 'word-chip', entry);
-    chip.type = 'button';
-    chip.setAttribute('aria-pressed', String(picked.has(entry.toLowerCase())));
-    chip.addEventListener('click', () => {
-      chip.setAttribute('aria-pressed', String(togglePickedWord(entry, p, where)));
-    });
-    wrap.append(chip);
-  });
-  box.append(wrap);
+// ダブルクリックで選んだ語を右クリックで送る。選択がないときは普段の右クリックメニューを出す
+function handleWordMenu(e, en, p, where) {
+  const selection = window.getSelection();
+  if (!selection || !en.contains(selection.anchorNode)) return;
+  const match = selection.toString().match(/[A-Za-zÀ-ÿæœ]+(?:[’'-][A-Za-zÀ-ÿæœ]+)*/);
+  if (!match) return;
+  e.preventDefault();
+  const word = normalizeWord(match[0]);
+  const added = addPickedWord(word, p, where);
+  // クリップボードは上書きされるので、毎回それまでに選んだ語をまとめてコピーする
+  handleSendWords(added ? `「${word}」を追加。` : `「${word}」は追加済み。`);
 }
 
 function updateSendBar() {
@@ -264,7 +235,7 @@ function updateSendBar() {
 }
 
 // 単語帳は別のサイトで保存場所も別なので、クリップボード経由で受け渡す
-async function handleSendWords() {
+async function handleSendWords(prefix = '') {
   const words = loadPickedWords();
   const payload = `${WORDS_HEADER}\n${JSON.stringify(words)}`;
   const message = document.getElementById('sendMessage');
@@ -272,20 +243,19 @@ async function handleSendWords() {
   try {
     await navigator.clipboard.writeText(payload);
     box.hidden = true;
-    message.textContent = `${words.length}語をコピーしました。単語帳アプリで「文型クイズ・対訳から取りこむ」を押してください。`;
+    message.textContent = `${prefix}${words.length}語をコピーしました。単語帳アプリで「文型クイズ・対訳から取りこむ」を押してください。`;
   } catch {
     // 自動コピーを断られた環境でも渡せるよう、文字列を見せて手でコピーしてもらう
     box.value = payload;
     box.hidden = false;
     box.select();
-    message.textContent = '自動でコピーできませんでした。下の欄を長押しして「すべてを選択」→「コピー」してください。';
+    message.textContent = `${prefix}自動でコピーできませんでした。下の欄を長押しして「すべてを選択」→「コピー」してください。`;
   }
 }
 
 function clearPickedWords() {
   document.getElementById('sendMessage').textContent = '';
   document.getElementById('sendText').hidden = true;
-  view.querySelectorAll('.word-chip[aria-pressed="true"]').forEach((c) => c.setAttribute('aria-pressed', 'false'));
   savePickedWords([]);
 }
 
@@ -313,7 +283,7 @@ async function init() {
   setMode(loadState().mode || 'both');
   modeButtons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   backButton.addEventListener('click', () => { location.hash = ''; });
-  document.getElementById('sendButton').addEventListener('click', handleSendWords);
+  document.getElementById('sendButton').addEventListener('click', () => handleSendWords());
   document.getElementById('clearButton').addEventListener('click', clearPickedWords);
   updateSendBar();
   syncBarHeight();

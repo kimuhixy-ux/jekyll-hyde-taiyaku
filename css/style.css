@@ -280,46 +280,6 @@ body[data-mode='hide'] .para:not(.open) .para-ja {
   color: var(--muted);
 }
 
-/* 単語選び */
-.para-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.pick-toggle {
-  min-height: 44px;
-  padding: 0 4px 0 12px;
-  border: none;
-  background: none;
-  color: var(--accent);
-  font-size: 13px;
-}
-
-.word-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.word-chip {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--surface);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 16px;
-}
-
-.word-chip[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--surface);
-}
-
 /* 送信バーは画面下に固定。ホームバーと重ならないよう safe-area 分を足す */
 .send-bar {
   position: fixed;

@@ -282,7 +282,10 @@ async function handleSendWords(prefix = '') {
   try {
     await navigator.clipboard.writeText(payload);
     box.hidden = true;
-    message.textContent = `${prefix}${words.length}語をコピーしました。単語帳アプリで「文型クイズ・対訳から取りこむ」を押してください。`;
+    message.textContent = '';
+    // コピーできたら下のバーは用済みなので隠し、本文を広く使えるようにする
+    document.getElementById('sendBar').hidden = true;
+    document.body.classList.remove('has-send-bar');
   } catch {
     // 自動コピーを断られた環境でも渡せるよう、文字列を見せて手でコピーしてもらう
     box.value = payload;

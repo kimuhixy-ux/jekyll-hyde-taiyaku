@@ -1,5 +1,5 @@
 // データやコードを更新したら必ず番号を上げる（上げ忘れると端末に古い版が残る）
-const CACHE_NAME = 'jekyll-hyde-taiyaku-v1';
+const CACHE_NAME = 'jekyll-hyde-taiyaku-v2';
 
 const CHAPTER_FILES = Array.from({ length: 10 }, (_, i) => `data/ch${String(i + 1).padStart(2, '0')}.json`);
 

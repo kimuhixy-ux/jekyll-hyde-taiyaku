@@ -27,6 +27,16 @@
 
   <main id="view"></main>
 
+  <!-- 選んだ単語があるときだけ出す。単語帳アプリへはクリップボードで渡す -->
+  <section id="sendBar" class="send-bar" hidden>
+    <p id="sendMessage" class="send-message" role="status"></p>
+    <textarea id="sendText" class="send-text" rows="3" readonly hidden></textarea>
+    <div class="send-buttons">
+      <button type="button" id="sendButton" class="send-button">単語帳へ送る（0語）</button>
+      <button type="button" id="clearButton" class="clear-button">選んだ語を消す</button>
+    </div>
+  </section>
+
   <template id="tocTemplate">
     <section class="toc">
       <p class="book-title">Strange Case of Dr Jekyll and Mr Hyde</p>
@@ -40,6 +50,7 @@
           <li>「英文」は英文だけを表示します。まず自力で読みたいときに。</li>
           <li>「訳を隠す」は訳を伏せて表示し、タップした段落だけ訳が開きます。</li>
           <li>読んでいた章と位置は自動で覚えます。</li>
+          <li>段落の「単語を選ぶ」で覚えたい語をタップし、下の「単語帳へ送る」を押すとコピーされます。単語帳アプリの「文型クイズ・対訳から取りこむ」で登録できます。</li>
         </ul>
       </section>
       <footer class="credits">

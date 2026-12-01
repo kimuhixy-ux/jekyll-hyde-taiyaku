@@ -279,3 +279,103 @@ body[data-mode='hide'] .para:not(.open) .para-ja {
 .message {
   color: var(--muted);
 }
+
+/* 単語選び */
+.para-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pick-toggle {
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.word-chip {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+}
+
+.word-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* 送信バーは画面下に固定。ホームバーと重ならないよう safe-area 分を足す */
+.send-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 8px calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.send-bar[hidden] {
+  display: none;
+}
+
+.send-message {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.send-message:empty {
+  display: none;
+}
+
+.send-text {
+  width: 100%;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.send-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.send-button,
+.clear-button {
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+.send-button {
+  flex: 1;
+  border: none;
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.clear-button {
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: none;
+}
+
+/* 送信バーが出ている間は、本文の最後がバーに隠れないよう下に余白を足す */
+body.has-send-bar main {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 140px);
+}

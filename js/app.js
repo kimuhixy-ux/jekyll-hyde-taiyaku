@@ -81,10 +81,18 @@ function renderToc() {
   window.scrollTo(0, 0);
 }
 
-function buildParagraph(p, index) {
+function buildParagraph(p, index, chNo) {
   const box = el('article', 'para');
   box.id = `p${index + 1}`;
-  box.append(el('div', 'para-no', `¶ ${index + 1}`));
+  const head = el('div', 'para-head');
+  const pick = el('button', 'pick-toggle', '単語を選ぶ');
+  pick.type = 'button';
+  pick.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleWordChips(box, p, { chNo, paraNo: index + 1 });
+  });
+  head.append(el('span', 'para-no', `¶ ${index + 1}`), pick);
+  box.append(head);
   const en = el('p', 'para-en');
   en.lang = 'en';
   appendRichText(en, p.en);
@@ -130,7 +138,7 @@ async function renderChapter(no, paraNo) {
   head.append(el('h2', '', `${ch.no}. ${ch.titleEn}`), el('p', '', ch.titleJa));
   const frag = document.createDocumentFragment();
   frag.append(head);
-  ch.paragraphs.forEach((p, i) => frag.append(buildParagraph(p, i)));
+  ch.paragraphs.forEach((p, i) => frag.append(buildParagraph(p, i, ch.no)));
   frag.append(buildChapterNav(ch.no));
   view.replaceChildren(frag);
   backButton.hidden = false;
@@ -160,6 +168,127 @@ function rememberPosition() {
   }, 300);
 }
 
+// ---- 覚えたい単語を選んで単語帳アプリへ送る ----
+
+const PICKED_KEY = 'jekyllHydeTaiyaku:pickedWords';
+// 単語帳アプリが文型クイズ用に読む形式に合わせる（見出し行＋JSON）
+const WORDS_HEADER = 'BUNKEI-QUIZ-WORDS';
+
+function loadPickedWords() {
+  try {
+    return JSON.parse(localStorage.getItem(PICKED_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function savePickedWords(words) {
+  try {
+    localStorage.setItem(PICKED_KEY, JSON.stringify(words));
+  } catch {
+    // 保存できない環境では、送るまでのあいだ画面上の選択だけが頼りになる
+  }
+  updateSendBar();
+}
+
+// I’m や well-known のような語は1語として残し、同じ語は1回だけ並べる
+function splitWords(text) {
+  const words = text.match(/[A-Za-zÀ-ÿæœ]+(?:[’'-][A-Za-zÀ-ÿæœ]+)*/g) || [];
+  const seen = new Set();
+  return words.filter((w) => {
+    const key = w.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+// 段落が長いと例文として読みにくいので、その語を含む1文だけを切り出す
+function findSentence(text, word) {
+  const sentences = text.split(/(?<=[.!?;:—])\s+(?=[“"‘A-Z])/);
+  const pattern = new RegExp(`(^|[^A-Za-z])${word.replace(/[’'-]/g, '.')}([^A-Za-z]|$)`, 'i');
+  return { sentence: sentences.find((s) => pattern.test(s)) || text, isWhole: sentences.length === 1 };
+}
+
+function togglePickedWord(word, p, where) {
+  const words = loadPickedWords();
+  const i = words.findIndex((w) => w.word.toLowerCase() === word.toLowerCase());
+  if (i >= 0) {
+    words.splice(i, 1);
+    savePickedWords(words);
+    return false;
+  }
+  const plainEn = p.en.replace(/_/g, '');
+  const { sentence, isWhole } = findSentence(plainEn, word);
+  words.push({
+    word,
+    sentence,
+    // 訳は段落単位なので、段落が1文のときだけ添える（1文に長い段落訳が付くと対応がずれる）
+    translation: isWhole ? p.ja.replace(/_/g, '') : '',
+    source: `スティーヴンソン『ジキル博士とハイド氏』第${where.chNo}章 ¶${where.paraNo}`,
+  });
+  savePickedWords(words);
+  return true;
+}
+
+function toggleWordChips(box, p, where) {
+  const existing = box.querySelector('.word-chips');
+  if (existing) {
+    existing.remove();
+    return;
+  }
+  const picked = new Set(loadPickedWords().map((w) => w.word.toLowerCase()));
+  const wrap = el('div', 'word-chips');
+  wrap.addEventListener('click', (e) => e.stopPropagation());
+  splitWords(p.en.replace(/_/g, '')).forEach((word) => {
+    // 固有名詞と区別するため、大文字で始まる語は文頭以外ならそのまま残す
+    const entry = /^[A-Z][a-z’'-]*$/.test(word) && !/^(Utterson|Jekyll|Hyde|Lanyon|Poole|Enfield|Guest|Carew|Bradshaw|London|Soho|God)/.test(word)
+      ? word.toLowerCase() : word;
+    const chip = el('button', 'word-chip', entry);
+    chip.type = 'button';
+    chip.setAttribute('aria-pressed', String(picked.has(entry.toLowerCase())));
+    chip.addEventListener('click', () => {
+      chip.setAttribute('aria-pressed', String(togglePickedWord(entry, p, where)));
+    });
+    wrap.append(chip);
+  });
+  box.append(wrap);
+}
+
+function updateSendBar() {
+  const count = loadPickedWords().length;
+  const bar = document.getElementById('sendBar');
+  bar.hidden = count === 0;
+  document.body.classList.toggle('has-send-bar', count > 0);
+  document.getElementById('sendButton').textContent = `単語帳へ送る（${count}語）`;
+}
+
+// 単語帳は別のサイトで保存場所も別なので、クリップボード経由で受け渡す
+async function handleSendWords() {
+  const words = loadPickedWords();
+  const payload = `${WORDS_HEADER}\n${JSON.stringify(words)}`;
+  const message = document.getElementById('sendMessage');
+  const box = document.getElementById('sendText');
+  try {
+    await navigator.clipboard.writeText(payload);
+    box.hidden = true;
+    message.textContent = `${words.length}語をコピーしました。単語帳アプリで「文型クイズ・対訳から取りこむ」を押してください。`;
+  } catch {
+    // 自動コピーを断られた環境でも渡せるよう、文字列を見せて手でコピーしてもらう
+    box.value = payload;
+    box.hidden = false;
+    box.select();
+    message.textContent = '自動でコピーできませんでした。下の欄を長押しして「すべてを選択」→「コピー」してください。';
+  }
+}
+
+function clearPickedWords() {
+  document.getElementById('sendMessage').textContent = '';
+  document.getElementById('sendText').hidden = true;
+  view.querySelectorAll('.word-chip[aria-pressed="true"]').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  savePickedWords([]);
+}
+
 async function route() {
   const params = new URLSearchParams(location.hash.slice(1));
   const no = Number(params.get('ch'));
@@ -184,6 +313,9 @@ async function init() {
   setMode(loadState().mode || 'both');
   modeButtons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
   backButton.addEventListener('click', () => { location.hash = ''; });
+  document.getElementById('sendButton').addEventListener('click', handleSendWords);
+  document.getElementById('clearButton').addEventListener('click', clearPickedWords);
+  updateSendBar();
   syncBarHeight();
   window.addEventListener('resize', syncBarHeight);
   window.addEventListener('scroll', () => {

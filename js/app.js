@@ -89,6 +89,7 @@ function buildParagraph(p, index, chNo) {
   en.lang = 'en';
   appendRichText(en, p.en);
   en.addEventListener('contextmenu', (e) => handleWordMenu(e, en, p, { chNo, paraNo: index + 1 }));
+  paraInfo.set(en, { p, where: { chNo, paraNo: index + 1 } });
   const ja = el('p', 'para-ja');
   appendRichText(ja, p.ja);
   box.append(en, ja);
@@ -228,6 +229,29 @@ function handleWordMenu(e, en, p, where) {
 
 let glossary = null;
 let panelTarget = null;
+// 長押しで選ばれた語から、その段落のデータを引くため
+const paraInfo = new WeakMap();
+let selectionTimer = 0;
+
+// iPhone には右クリックがないので、長押しで語を選んで指を止めたら意味を出す。
+// 選択のつまみを動かしている途中で出ないよう、選択が少し止まるのを待つ
+function watchTouchSelection() {
+  document.addEventListener('selectionchange', () => {
+    clearTimeout(selectionTimer);
+    selectionTimer = setTimeout(showPanelForSelection, 500);
+  });
+}
+
+function showPanelForSelection() {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed) return;
+  const node = selection.anchorNode;
+  const en = (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement)?.closest('.para-en');
+  const info = en && paraInfo.get(en);
+  const match = selection.toString().match(/[A-Za-zÀ-ÿæœ]+(?:[’'-][A-Za-zÀ-ÿæœ]+)*/);
+  if (!info || !match) return;
+  showWordPanel(normalizeWord(match[0]), info.p, info.where);
+}
 
 // 辞書は1MBを超えるので、最初に右クリックしたときに初めて読む
 async function loadGlossary() {
@@ -330,6 +354,8 @@ async function init() {
   document.getElementById('sendButton').addEventListener('click', () => handleSendWords());
   document.getElementById('clearButton').addEventListener('click', clearPickedWords);
   document.getElementById('panelSend').addEventListener('click', sendPanelWord);
+  // マウスで操作する PC は右クリックで出すので、指で操作する端末だけ長押しで出す
+  if (window.matchMedia('(hover: none)').matches) watchTouchSelection();
   document.getElementById('panelClose').addEventListener('click', () => {
     document.getElementById('wordPanel').hidden = true;
   });

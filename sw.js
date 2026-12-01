@@ -1,5 +1,5 @@
 // データやコードを更新したら必ず番号を上げる（上げ忘れると端末に古い版が残る）
-const CACHE_NAME = 'jekyll-hyde-taiyaku-v11';
+const CACHE_NAME = 'jekyll-hyde-taiyaku-v12';
 
 // 作品ごとの章の数。オフラインでも全作品を読めるよう、最初に全部取っておく
 const BOOK_CHAPTERS = { 'jekyll-hyde': 10, canterville: 7, bartleby: 8, 'sleepy-hollow': 9, usher: 6, 'yellow-wallpaper': 7, 'speckled-band': 8 };

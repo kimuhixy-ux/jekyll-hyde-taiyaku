@@ -375,6 +375,12 @@ body[data-mode='hide'] .para:not(.open) .para-ja {
   font-weight: bold;
 }
 
+/* 発音記号は意味と区別できるよう控えめな色にする */
+.panel-pron {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
 /* 送信バーが出ている間は、本文の最後がバーに隠れないよう下に余白を足す */
 body.has-send-bar main {
   padding-bottom: calc(env(safe-area-inset-bottom) + 140px);

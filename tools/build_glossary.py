@@ -1,6 +1,7 @@
 """本文に出てくる語だけを EJDict（CC0）から抜き出して data/glossary.json を作る。
 
-使い方: python3 tools/build_glossary.py <EJDict の src フォルダ>
+使い方: python3 tools/build_glossary.py <EJDict の src フォルダ> [ipa-dict の en_US.txt]
+発音は ipa-dict（MIT, dohliam）から付ける。省略すると発音なしで作る。
 全辞書（4.5万語）を端末に入れると重いので、収録作品で使う語に絞る。
 """
 import json
@@ -60,6 +61,24 @@ def lookup(word, entries):
   return result
 
 
+def load_pron(path):
+  """ipa-dict の米音を読む。辞書ふうに見慣れた r・l に置き換える（ɹ・ɫ は細かすぎて学習者には読みにくい）"""
+  prons = {}
+  for line in Path(path).read_text(encoding='utf-8').splitlines():
+    word, ipa = line.split('\t', 1)
+    # 複数の読みがある語は最初の読みだけを出す
+    first = ipa.split(',')[0].strip().strip('/')
+    prons[word.lower()] = '/' + first.replace('ɹ', 'r').replace('ɫ', 'l') + '/'
+  return prons
+
+
+def add_pron(glossary, prons):
+  for hits in glossary.values():
+    for hit in hits:
+      if hit['head'] in prons:
+        hit['pron'] = prons[hit['head']]
+
+
 def load_extra():
   """辞書にない人名・複合語は source/glossary_extra.tsv で補う（辞書より優先する）"""
   extra = {}
@@ -88,9 +107,12 @@ def main():
       glossary[w] = hit
     else:
       missing.append(w)
+  if len(sys.argv) > 2:
+    add_pron(glossary, load_pron(sys.argv[2]))
   (ROOT / 'data' / 'glossary.json').write_text(
     json.dumps(glossary, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
   print(f'{len(words)}語中 {len(glossary)}語を収録、見つからない語 {len(missing)}')
+  print(f'発音なし {sum(1 for hits in glossary.values() if "pron" not in hits[0])}語')
   print(' '.join(missing))
 
 

@@ -349,7 +349,10 @@ async function showWordPanel(word, p, where) {
   box.replaceChildren();
   entries.forEach((entry) => {
     const line = el('p', '', '');
-    line.append(el('span', 'panel-head', entry.head), `　${entry.meaning}`);
+    line.append(el('span', 'panel-head', entry.head));
+    // 人名など発音データにない語もあるので、あるときだけ出す
+    if (entry.pron) line.append(' ', el('span', 'panel-pron', entry.pron));
+    line.append(`　${entry.meaning}`);
     box.append(line);
   });
   if (entries.length === 0) box.append(el('p', '', '辞書に見つかりませんでした。意味は単語帳で書き足せます。'));

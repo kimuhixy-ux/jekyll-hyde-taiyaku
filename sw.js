@@ -1,5 +1,5 @@
 // データやコードを更新したら必ず番号を上げる（上げ忘れると端末に古い版が残る）
-const CACHE_NAME = 'jekyll-hyde-taiyaku-v2';
+const CACHE_NAME = 'jekyll-hyde-taiyaku-v3';
 
 const CHAPTER_FILES = Array.from({ length: 10 }, (_, i) => `data/ch${String(i + 1).padStart(2, '0')}.json`);
 
@@ -16,7 +16,9 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)));
+  // ブラウザに残った古いファイルを拾わないよう、必ずサーバーから取り直す
+  const requests = PRECACHE.map((url) => new Request(url, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(requests)));
   self.skipWaiting();
 });
 

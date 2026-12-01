@@ -330,7 +330,14 @@ async function init() {
   }
   window.addEventListener('hashchange', route);
   route();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator) {
+    // 更新で sw が入れ替わったら1回だけ読み直す（そうしないと開いている画面が古いまま残る）
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController) location.reload();
+    });
+    navigator.serviceWorker.register('sw.js');
+  }
 }
 
 init();

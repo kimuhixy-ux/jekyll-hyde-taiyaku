@@ -72,11 +72,39 @@ def load_pron(path):
   return prons
 
 
+def guess_pron(word, prons):
+  """ipa-dict に見出しがない語は、元の形・複合語の部品から発音を組み立てる"""
+  if word in prons:
+    return prons[word]
+  if word.endswith("'s") and word[:-2] in prons:
+    base = prons[word[:-2]].strip('/')
+    # 所有格の 's は直前の音で /əz/・/s/・/z/ に変わる
+    tail = 'əz' if base[-1] in 'szʃʒ' or base.endswith(('tʃ', 'dʒ')) else 's' if base[-1] in 'ptkfθ' else 'z'
+    return '/' + base + tail + '/'
+  if '-' in word:
+    parts = [guess_pron(p, prons) for p in word.split('-') if p]
+    if parts and all(parts):
+      return '/' + '-'.join(p.strip('/') for p in parts) + '/'
+  return None
+
+
+def load_pron_extra():
+  """人名や古い綴りなど組み立てられない語の発音は source/glossary_pron.tsv で補う"""
+  path = ROOT / 'source' / 'glossary_pron.tsv'
+  if not path.exists():
+    return {}
+  return dict(line.split('\t', 1) for line in path.read_text(encoding='utf-8').splitlines() if '\t' in line)
+
+
 def add_pron(glossary, prons):
-  for hits in glossary.values():
+  extra = load_pron_extra()
+  for word, hits in glossary.items():
     for hit in hits:
-      if hit['head'] in prons:
-        hit['pron'] = prons[hit['head']]
+      # races のように見出しが別の語に当たっても、本文の語そのものの発音を先に使う
+      pron = extra.get(word) or guess_pron(word, prons) if hit is hits[0] else None
+      pron = pron or prons.get(hit['head'])
+      if pron:
+        hit['pron'] = pron
 
 
 def load_extra():

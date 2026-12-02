@@ -1,8 +1,8 @@
 // データやコードを更新したら必ず番号を上げる（上げ忘れると端末に古い版が残る）
-const CACHE_NAME = 'jekyll-hyde-taiyaku-v13';
+const CACHE_NAME = 'jekyll-hyde-taiyaku-v14';
 
 // 作品ごとの章の数。オフラインでも全作品を読めるよう、最初に全部取っておく
-const BOOK_CHAPTERS = { 'jekyll-hyde': 10, canterville: 7, bartleby: 8, 'sleepy-hollow': 9, usher: 6, 'yellow-wallpaper': 7, 'speckled-band': 8, 'owl-creek': 4, 'gift-of-the-magi': 3, 'monkeys-paw': 3 };
+const BOOK_CHAPTERS = { 'jekyll-hyde': 10, canterville: 7, bartleby: 8, 'sleepy-hollow': 9, usher: 6, 'yellow-wallpaper': 7, 'speckled-band': 8, 'owl-creek': 4, 'gift-of-the-magi': 3, 'monkeys-paw': 3, 'young-goodman-brown': 3, 'desirees-baby': 3, 'to-build-a-fire': 3, 'open-window': 1, hadleyburg: 5, 'man-who-would-be-king': 5, 'country-of-the-blind': 4, araby: 2, 'signal-man': 3, 'garden-party': 3 };
 
 const CHAPTER_FILES = Object.entries(BOOK_CHAPTERS).flatMap(([id, count]) => [
   `data/${id}/toc.json`,

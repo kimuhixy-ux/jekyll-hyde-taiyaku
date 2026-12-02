@@ -145,6 +145,104 @@ BOOKS = {
             ('=III.', 'The Third Wish', '三つ目の願い'),
         ],
     },
+    # 以下の10作品は短編集などから本文だけを抜き出し、@@BODY@@ の印から読む
+    'young-goodman-brown': {
+        'src': 'source/young-goodman-brown/young-goodman-brown.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>Young Goodman Brown came forth', 'Into the Forest', '森へ'),
+            ('>Accordingly the young man turned aside', 'Familiar Faces', '見知った顔'),
+            ('>In the interval of silence he stole forward', 'The Witch-Meeting', '森の集会'),
+        ],
+    },
+    'desirees-baby': {
+        'src': 'source/desirees-baby/desirees-baby.txt',
+        'startAfter': '@@BODY@@',
+        # 場面転換の「* * *」を最後の部の区切りに使う
+        'chapters': [
+            ('>As the day was pleasant', 'Désirée', 'デジレ'),
+            ('>When the baby was about three months old', 'The Baby', '赤ん坊'),
+            ('=*       *       *       *       *', 'The Bonfire', 'かがり火'),
+        ],
+    },
+    'to-build-a-fire': {
+        'src': 'source/to-build-a-fire/to-build-a-fire.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>Day had broken cold and grey', 'Seventy-Five Below', '零下七十五度'),
+            ('>At twelve o’clock the day was at its brightest', 'The First Fire', '最初の火'),
+            ('>When all was ready, the man reached', 'The Second Fire', '二度目の火'),
+        ],
+    },
+    'open-window': {
+        'src': 'source/open-window/open-window.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>“My aunt will be down presently', 'The Open Window', '開いた窓'),
+        ],
+    },
+    'hadleyburg': {
+        'src': 'source/hadleyburg/hadleyburg.txt',
+        'startAfter': '@@BODY@@',
+        # 第III節は長いので、見知らぬ男の最後の文書が読まれるところで二つに分ける
+        'chapters': [
+            ('=I.', 'The Stranger’s Sack', '見知らぬ男の袋'),
+            ('=II.', 'The Letters', '手紙'),
+            ('=III.', 'The Town-Hall Meeting', '町会堂の集会'),
+            ('>The Chair. “Order! I now offer', 'The Last Document', '最後の文書'),
+            ('=IV.', 'Richards’s Confession', 'リチャーズの告白'),
+        ],
+    },
+    'man-who-would-be-king': {
+        'src': 'source/man-who-would-be-king/man-who-would-be-king.txt',
+        'startAfter': '@@BODY@@',
+        'drop': ['*     *     *     *     *     *     *     *'],
+        'chapters': [
+            ('>“Brother to a Prince', 'Two Loafers', '二人の流れ者'),
+            ('>It was in that season, and a remarkably evil season', 'The Contract', '契約'),
+            ('>The wheel of the world swings', 'Carnehan Returns', 'カーナハンの帰還'),
+            ('>“I wasn’t King,” said Carnehan.', 'King of Kafiristan', 'カフィリスタンの王'),
+            ('>“But getting a wife was not as easy', 'The Fall', '没落'),
+        ],
+    },
+    'country-of-the-blind': {
+        'src': 'source/country-of-the-blind/country-of-the-blind.txt',
+        'startAfter': '@@BODY@@',
+        'drop': ['*       *       *       *       *'],
+        'chapters': [
+            ('>Three hundred miles and more', 'The Lost Valley', '忘れられた谷'),
+            ('>He was awakened by the singing of birds', 'Nunez', 'ヌニェス'),
+            ('>Four days passed, and the fifth', 'The King of the Blind', '盲人の国の王'),
+            ('>There came a time when Nunez thought', 'Medina-saroté', 'メディナ＝サロテ'),
+        ],
+    },
+    'araby': {
+        'src': 'source/araby/araby.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>North Richmond Street', 'Mangan’s Sister', 'マンガンの姉'),
+            ('>On Saturday morning I reminded my uncle', 'The Bazaar', 'バザー'),
+        ],
+    },
+    'signal-man': {
+        'src': 'source/signal-man/signal-man.txt',
+        'startAfter': '@@BODY@@',
+        'drop': ['* * * * *'],
+        'chapters': [
+            ('>“HALLOA!', 'The Cutting', '切り通し'),
+            ('>Punctual to my appointment', 'The Spectre', '幽霊'),
+            ('>Unable to overcome a feeling', 'The Warning', '警告'),
+        ],
+    },
+    'garden-party': {
+        'src': 'source/garden-party/garden-party.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>And after all the weather was ideal', 'Preparations', '支度'),
+            ('>“There’s been a horrible accident,” said Cook.', 'The Accident', '事故'),
+            ('>And the perfect afternoon slowly ripened', 'The Basket', 'かご'),
+        ],
+    },
 }
 
 

@@ -46,10 +46,13 @@ def read_numbered(path):
 
 
 def call_llm(model, system, text):
-    res = subprocess.run(['llm', '-m', model, '-s', system], input=text,
+    # 逐次受信だと本文が空のまま終わる返事があったので、まとめて受け取る
+    res = subprocess.run(['llm', '-m', model, '--no-stream', '-s', system], input=text,
                          capture_output=True, text=True, timeout=1800)
     if res.returncode != 0:
         raise RuntimeError(res.stderr.strip()[:300])
+    if not res.stdout.strip():
+        raise RuntimeError('返事が空')
     return res.stdout
 
 
@@ -73,7 +76,15 @@ def name_table(book, model):
         return path.read_text(encoding='utf-8')
     en_dir = ROOT / 'source' / book['id'] / 'en'
     text = '\n'.join(f.read_text(encoding='utf-8') for f in sorted(en_dir.glob('ch*.txt')))
-    out = call_llm(model, NAMES_PROMPT, text)
+    # 本1冊ぶんを渡すので返事が空になることがある。何回かやり直す
+    for attempt in range(1, RETRIES + 1):
+        try:
+            out = call_llm(model, NAMES_PROMPT, text)
+            break
+        except RuntimeError as e:
+            print(f'  {book["id"]} 名前表 {attempt}回目 失敗: {e}', file=sys.stderr)
+    else:
+        raise SystemExit(f'{book["id"]} の名前表を作れませんでした')
     lines = [l.strip() for l in out.splitlines() if '\t' in l]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')

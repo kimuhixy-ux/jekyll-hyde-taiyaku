@@ -243,6 +243,102 @@ BOOKS = {
             ('>And the perfect afternoon slowly ripened', 'The Basket', 'かご'),
         ],
     },
+    'tell-tale-heart': {
+        'src': 'source/tell-tale-heart/tell-tale-heart.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>True!—nervous', 'The Tell-Tale Heart', '告げ口心臓'),
+        ],
+    },
+    'red-headed-league': {
+        'src': 'source/red-headed-league/red-headed-league.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>I had called upon my friend', 'The Pawnbroker', '質屋の依頼人'),
+            ('>“Well, it is just as I have been telling you', 'The League', '赤毛組合'),
+            ('>“As far as you are personally concerned', 'Saxe-Coburg Square', 'サックス・コバーグ・スクエア'),
+            ('>It was a quarter-past nine when I started', 'The Vault', '地下室'),
+        ],
+    },
+    'rip-van-winkle': {
+        'src': 'source/rip-van-winkle/rip-van-winkle.txt',
+        'startAfter': '@@BODY@@',
+        'drop': ['A POSTHUMOUS WRITING OF DIEDRICH KNICKERBOCKER.'],
+        'chapters': [
+            ('>By Woden, God of Saxons', 'The Village', '村'),
+            ('>In a long ramble of the kind', 'The Mountain', '山の中'),
+            ('>On waking, he found himself', 'Twenty Years After', '二十年後'),
+        ],
+    },
+    'happy-prince': {
+        'src': 'source/happy-prince/happy-prince.txt',
+        'startAfter': '@@BODY@@',
+        'drop': ['The Happy Prince.'],
+        'chapters': [
+            ('>HIGH above the city', 'The Swallow', 'ツバメ'),
+            ('>“To-night I go to Egypt,”', 'The Sapphire Eyes', 'サファイアの目'),
+            ('>All the next day he sat on', 'Winter', '冬'),
+        ],
+    },
+    'rikki-tikki-tavi': {
+        'src': 'source/rikki-tikki-tavi/rikki-tikki-tavi.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>At the hole where he went in', 'The Garden', '庭'),
+            ('>Teddy carried him off to bed', 'Night in the Bungalow', '夜の屋敷'),
+            ('>When morning came he was very stiff', 'Nagaina', 'ナガイナ'),
+        ],
+    },
+    # 冒頭の副題を第I節に含めるため、見出しの I だけは印にせず捨てる
+    'open-boat': {
+        'src': 'source/open-boat/open-boat.txt',
+        'startAfter': '@@BODY@@',
+        'drop': ['I'],
+        'chapters': [
+            ('>A Tale intended to be after the Fact', 'The Boat', '小舟'),
+            ('=II', 'The Gull', 'カモメ'),
+            ('=III', 'The Lighthouse', '灯台'),
+            ('=IV', 'The House of Refuge', '救難所'),
+            ('=V', 'The Night', '夜'),
+            ('=VI', 'The Soldier of the Legion', '外人部隊の兵士'),
+            ('=VII', 'The Surf', '波打ち際'),
+        ],
+    },
+    'outcasts-of-poker-flat': {
+        'src': 'source/outcasts-of-poker-flat/outcasts-of-poker-flat.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>As Mr. John Oakhurst', 'The Expulsion', '追放'),
+            ('>A horseman slowly ascended', 'The Innocent', '無垢な若者'),
+            ('>At midnight the storm abated', 'The Snow', '雪'),
+        ],
+    },
+    'last-leaf': {
+        'src': 'source/last-leaf/last-leaf.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>In a little district west', 'Johnsy', 'ジョンジー'),
+            ('>Old Behrman was a painter', 'Behrman', 'ベアマン'),
+        ],
+    },
+    'dr-heideggers-experiment': {
+        'src': 'source/dr-heideggers-experiment/dr-heideggers-experiment.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>That very singular man', 'The Fountain of Youth', '若返りの泉'),
+            ('>With palsied hands', 'Youth Restored', 'よみがえった若さ'),
+        ],
+    },
+    'real-thing': {
+        'src': 'source/real-thing/real-thing.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('=I.', 'The Monarchs', 'モナーク夫妻'),
+            ('=II.', 'Miss Churm', 'ミス・チャーム'),
+            ('=III.', 'The Sittings', 'モデルの仕事'),
+            ('=IV.', 'Oronte', 'オロンテ'),
+        ],
+    },
 }
 
 

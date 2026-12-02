@@ -1,0 +1,219 @@
+{
+ "no": 4,
+ "titleEn": "The Vault",
+ "titleJa": "地下室",
+ "paragraphs": [
+  {
+   "en": "It was a quarter-past nine when I started from home and made my way across the Park, and so through Oxford Street to Baker Street. Two hansoms were standing at the door, and as I entered the passage I heard the sound of voices from above. On entering his room, I found Holmes in animated conversation with two men, one of whom I recognised as Peter Jones, the official police agent, while the other was a long, thin, sad-faced man, with a very shiny hat and oppressively respectable frock-coat.",
+   "ja": "九時十五分、私は家を出て公園を横切り、それからオックスフォード街を通ってベイカー街へと向かった。戸口には二台のハンサムが停まっており、玄関に入ると二階から話し声が聞こえてきた。ホームズの部屋に入ると、彼は二人の男と活発に話し込んでいるところだった。一人はスコットランド・ヤードの警察官ピーター・ジョーンズだとわかったが、もう一人は長身で痩せぎすの、陰気な顔つきの男で、ひどく磨き上げた帽子に、息苦しいほどきちんとしたフロックコートを着ていた。"
+  },
+  {
+   "en": "“Ha! Our party is complete,” said Holmes, buttoning up his pea-jacket and taking his heavy hunting crop from the rack. “Watson, I think you know Mr. Jones, of Scotland Yard? Let me introduce you to Mr. Merryweather, who is to be our companion in to-night’s adventure.”",
+   "ja": "「やあ！　これで全員そろったな」ホームズはピージャケットのボタンをとめ、重い狩猟用の鞭をラックから取りながら言った。「ワトソン、スコットランド・ヤードのジョーンズ君は知っているね？　そしてこちらはメリウェザーさん、今夜の冒険の同行者だ」"
+  },
+  {
+   "en": "“We’re hunting in couples again, Doctor, you see,” said Jones in his consequential way. “Our friend here is a wonderful man for starting a chase. All he wants is an old dog to help him to do the running down.”",
+   "ja": "「また二人一組で狩りをするわけですな、先生」ジョーンズがもったいぶった調子で言った。「こちらの友人は、獲物を追い出すにかけてはたいしたものです。あとは、追い詰めるのを手伝う老兵がいればいい、というところでして」"
+  },
+  {
+   "en": "“I hope a wild goose may not prove to be the end of our chase,” observed Mr. Merryweather gloomily.",
+   "ja": "「その追い詰めた先が無駄足でなければいいのですが」メリウェザー氏が陰気に言った。"
+  },
+  {
+   "en": "“You may place considerable confidence in Mr. Holmes, sir,” said the police agent loftily. “He has his own little methods, which are, if he won’t mind my saying so, just a little too theoretical and fantastic, but he has the makings of a detective in him. It is not too much to say that once or twice, as in that business of the Sholto murder and the Agra treasure, he has been more nearly correct than the official force.”",
+   "ja": "「ホームズさんには大いに信頼を置いてよろしいですよ、旦那」警察官はもったいぶって言った。「彼には彼独自のちょっとした手法がありまして——こう申し上げてよければ、少々理屈っぽくて空想的に過ぎるきらいもありますが——しかし探偵としての素質は備えておられます。ショルトー殺しとアグラの財宝の件のように、一度や二度、警察の連中よりも正確なところを突いておられますから、大げさな話でもありません」"
+  },
+  {
+   "en": "“Oh, if you say so, Mr. Jones, it is all right,” said the stranger with deference. “Still, I confess that I miss my rubber. It is the first Saturday night for seven-and-twenty years that I have not had my rubber.”",
+   "ja": "「ああ、あなたがそうおっしゃるなら大丈夫でしょう、ジョーンズさん」と見知らぬ男はうやうやしく言った。「それでも、正直なところトランプのラバーができなくて寂しいですな。二十七年来、土曜の夜にラバーをしなかったのは初めてです」"
+  },
+  {
+   "en": "“I think you will find,” said Sherlock Holmes, “that you will play for a higher stake to-night than you have ever done yet, and that the play will be more exciting. For you, Mr. Merryweather, the stake will be some £ 30,000; and for you, Jones, it will be the man upon whom you wish to lay your hands.”",
+   "ja": "「今晩はこれまでよりずっと高い賭け金でプレイすることになるでしょうし、ゲームもずっと手に汗握るものになると思います」とシャーロック・ホームズは言った。「メリウェザーさん、あなたにとっての賭け金はおよそ三〇、〇〇〇ポンド。そしてジョーンズ、君にとっての賭け金は、君がぜひとも手錠をかけたいと思っているあの男だ」"
+  },
+  {
+   "en": "“John Clay, the murderer, thief, smasher, and forger. He’s a young man, Mr. Merryweather, but he is at the head of his profession, and I would rather have my bracelets on him than on any criminal in London. He’s a remarkable man, is young John Clay. His grandfather was a royal duke, and he himself has been to Eton and Oxford. His brain is as cunning as his fingers, and though we meet signs of him at every turn, we never know where to find the man himself. He’ll crack a crib in Scotland one week, and be raising money to build an orphanage in Cornwall the next. I’ve been on his track for years and have never set eyes on him yet.”",
+   "ja": "「ジョン・クレイ——殺人犯に、泥棒に、破壊魔に、偽造犯。若い男ですが、その道では頂点に立つ男です。メリウェザーさん、私はロンドンのどんな犯罪者よりも、あいつにこそ手錠をかけてやりたいと思っているんですよ。若いジョン・クレイは殊更な男です。祖父は王家の公爵で、当人はイートン校とオックスフォード大学を出ている。指先と同じくらい頭脳も狡猾で、あちこちで彼の痕跡を見つけるのに、肝心の本人がどこにいるのか決してわからない。ある週にはスコットランドで金庫破りを働き、次の週にはコーンウォールで孤児院建設の資金を集めている。私は何年も彼を追っているが、まだ一度も目にしたことすらありません」"
+  },
+  {
+   "en": "“I hope that I may have the pleasure of introducing you to-night. I’ve had one or two little turns also with Mr. John Clay, and I agree with you that he is at the head of his profession. It is past ten, however, and quite time that we started. If you two will take the first hansom, Watson and I will follow in the second.”",
+   "ja": "「紹介する楽しみが今晩持てればいいと思っています。私もジョン・クレイ君とは一二度ばかり手合わせしたことがありましてね。そして彼がその道の頂点にいるという君の意見に賛成です。しかし、もう十時を回りました。そろそろ出発すべき時です。あなた方お二人が先のハンサムに乗ってください。ワトソンと私は後の一台で続きますから」"
+  },
+  {
+   "en": "Sherlock Holmes was not very communicative during the long drive and lay back in the cab humming the tunes which he had heard in the afternoon. We rattled through an endless labyrinth of gas-lit streets until we emerged into Farrington Street.",
+   "ja": "長い道中、シャーロック・ホームズはあまり口をきかず、午後に聴いた曲をハミングしながらキャブの背にもたれていた。ガス灯に照らされた果てしない迷宮のような通りをがたがたと走り抜け、ようやくファリンドン街に出た。"
+  },
+  {
+   "en": "“We are close there now,” my friend remarked. “This fellow Merryweather is a bank director, and personally interested in the matter. I thought it as well to have Jones with us also. He is not a bad fellow, though an absolute imbecile in his profession. He has one positive virtue. He is as brave as a bulldog and as tenacious as a lobster if he gets his claws upon anyone. Here we are, and they are waiting for us.”",
+   "ja": "「もうすぐそこだよ」と友人は言った。「メリウェザーという男は銀行の重役で、この件には直接の利害がある。ジョーンズも連れてくるのがいいと思ったのさ。悪い男ではないよ、仕事はまったくの愚か者だが。ただひとつだけ確かな美点がある。ブルドッグのように勇敢で、いったん誰かに爪を立てたらロブスターみたいに決して離さない。さあ、着いた。彼らは待っている」"
+  },
+  {
+   "en": "We had reached the same crowded thoroughfare in which we had found ourselves in the morning. Our cabs were dismissed, and, following the guidance of Mr. Merryweather, we passed down a narrow passage and through a side door, which he opened for us. Within there was a small corridor, which ended in a very massive iron gate. This also was opened, and led down a flight of winding stone steps, which terminated at another formidable gate. Mr. Merryweather stopped to light a lantern, and then conducted us down a dark, earth-smelling passage, and so, after opening a third door, into a huge vault or cellar, which was piled all round with crates and massive boxes.",
+   "ja": "私たちは朝に同じ人混みの大通りについた。辻馬車を帰し、メリウェザー氏の案内で狭い通路を通り、彼が私たちのために開けた通用口を通った。中は小さな廊下になっており、その先はごつい鉄の門で行き止まっていた。これも開かれ、その先の曲がりくねった石段を降りると、もうひとつの頑丈な門に突き当たった。メリウェザー氏は立ち止まってランタンに火をつけ、それから私たちを暗い土の匂いのする通路へ導き、三つ目の扉を開けて、大きな丸天井の地下室へ連れて行った。まわりは木枠や重たい箱で山のように囲まれていた。"
+  },
+  {
+   "en": "“You are not very vulnerable from above,” Holmes remarked as he held up the lantern and gazed about him.",
+   "ja": "「上からの攻撃にはかなり強いようだ」ホームズはランタンを差し上げてあたりを見回しながら言った。"
+  },
+  {
+   "en": "“Nor from below,” said Mr. Merryweather, striking his stick upon the flags which lined the floor. “Why, dear me, it sounds quite hollow!” he remarked, looking up in surprise.",
+   "ja": "「下からもです」とメリウェザー氏が言い、床の石板を杖で突いた。「おや、おかしいな、ずいぶん空洞のような音がしますぞ！」彼は驚いて顔を上げながら言った。"
+  },
+  {
+   "en": "“I must really ask you to be a little more quiet!” said Holmes severely. “You have already imperilled the whole success of our expedition. Might I beg that you would have the goodness to sit down upon one of those boxes, and not to interfere?”",
+   "ja": "「本当にもう少し静かにしていただかなくては困ります」ホームズは厳しい口調で言った。「あなたのせいで我々の計画全体の成功がもう危うくなっている。そこの箱に腰を下ろして、邪魔をなさらないでいただけませんか？」"
+  },
+  {
+   "en": "The solemn Mr. Merryweather perched himself upon a crate, with a very injured expression upon his face, while Holmes fell upon his knees upon the floor and, with the lantern and a magnifying lens, began to examine minutely the cracks between the stones. A few seconds sufficed to satisfy him, for he sprang to his feet again and put his glass in his pocket.",
+   "ja": "いかめしいメリウェザー氏はひどく気分を害した顔つきでひとつの木枠に腰を下ろした。一方、ホームズは床に膝をつき、ランタンと拡大鏡で、石の間の隙間を細かく調べ始めた。数秒で十分だったらしく、彼はすぐに跳ね起きると拡大鏡をポケットにしまった。"
+  },
+  {
+   "en": "“We have at least an hour before us,” he remarked, “for they can hardly take any steps until the good pawnbroker is safely in bed. Then they will not lose a minute, for the sooner they do their work the longer time they will have for their escape. We are at present, Doctor—as no doubt you have divined—in the cellar of the City branch of one of the principal London banks. Mr. Merryweather is the chairman of directors, and he will explain to you that there are reasons why the more daring criminals of London should take a considerable interest in this cellar at present.”",
+   "ja": "「少なくともあと一時間はあるな」と彼は述べた。「善良な質屋が無事床につくまでは、やつらもほとんど動けまい。だが、その後は一分たりとも無駄にはすまい。仕事が早ければ早いほど、逃げる時間が長くなるからな。さて、先生——おそらくお察しだろうが——我々は現在、ロンドンの主要銀行の一つのシティ支店の地下室にいる。メリウェザー氏は取締役会長で、今なぜロンドンの大胆不敵な犯罪者たちがこの地下室に多大な関心を寄せているのか、理由を説明してくれるだろう」"
+  },
+  {
+   "en": "“It is our French gold,” whispered the director. “We have had several warnings that an attempt might be made upon it.”",
+   "ja": "「例のフランスの金です」と会長は囁いた。「何度か、それを狙った企てがあるかもしれないという警告を受けておりまして」"
+  },
+  {
+   "en": "“Your French gold?”",
+   "ja": "「例のフランスの金？」"
+  },
+  {
+   "en": "“Yes. We had occasion some months ago to strengthen our resources and borrowed for that purpose 30,000 napoleons from the Bank of France. It has become known that we have never had occasion to unpack the money, and that it is still lying in our cellar. The crate upon which I sit contains 2,000 napoleons packed between layers of lead foil. Our reserve of bullion is much larger at present than is usually kept in a single branch office, and the directors have had misgivings upon the subject.”",
+   "ja": "「そうです。我々は数ヶ月前に資金を補充する必要がありまして、その目的でフランス銀行から三〇、〇〇〇ナポレオン金貨を借り入れました。その金をいまだ開封する機会が一度もなく、今もこの地下室にそのまま置かれているということが、どうやら知られてしまったのです。私が今座っている木枠には二、〇〇〇ナポレオン金貨が鉛箔の層の間に詰められています。現在この支店には、単独の支店が通常保持するよりもはるかに多額の地金準備がありまして、取締役たちはその点に懸念を抱いておりました」"
+  },
+  {
+   "en": "“Which were very well justified,” observed Holmes. “And now it is time that we arranged our little plans. I expect that within an hour matters will come to a head. In the meantime Mr. Merryweather, we must put the screen over that dark lantern.”",
+   "ja": "「その懸念はまことに正当でした」ホームズが言った。「それでは、そろそろ我々の小さな計画を整えましょう。一時間もしないうちに事態は山場を迎えると思います。その間に、メリウェザーさん、あのランタンに覆いをかぶせなければなりません」"
+  },
+  {
+   "en": "“And sit in the dark?”",
+   "ja": "「そして暗闇の中に座れと？」"
+  },
+  {
+   "en": "“I am afraid so. I had brought a pack of cards in my pocket, and I thought that, as we were a _partie carrée_, you might have your rubber after all. But I see that the enemy’s preparations have gone so far that we cannot risk the presence of a light. And, first of all, we must choose our positions. These are daring men, and though we shall take them at a disadvantage, they may do us some harm unless we are careful. I shall stand behind this crate, and do you conceal yourselves behind those. Then, when I flash a light upon them, close in swiftly. If they fire, Watson, have no compunction about shooting them down.”",
+   "ja": "「恐れ入りますがそう願います。ポケットにトランプを持ってきたのですが、四人そろっていることですし、結局ラバーができるかもしれないと。しかし、どうやら敵の準備はかなり進んでいる。灯りを点ける危険は冒れません。そして何よりまず、各自の配置につかねばなりません。連中は図太い。不意を打つとはいえ、用心しなければ手痛い目に遭わされるかもしれない。私はこの木枠の後ろに立つ。あなた方はあれらの後ろに隠れてください。そして私が明かりを閃かせたら、素早く包囲する。もし発砲してきたら、ワトソン、躊躇せずに撃ち倒してくれたまえ」"
+  },
+  {
+   "en": "I placed my revolver, cocked, upon the top of the wooden case behind which I crouched. Holmes shot the slide across the front of his lantern and left us in pitch darkness—such an absolute darkness as I have never before experienced. The smell of hot metal remained to assure us that the light was still there, ready to flash out at a moment’s notice. To me, with my nerves worked up to a pitch of expectancy, there was something depressing and subduing in the sudden gloom, and in the cold dank air of the vault.",
+   "ja": "私は隠れる木箱の上に、撃鉄を起こした拳銃を置いた。ホームズはランタンの前面の覆いをさっと滑らせ、私たちを真の暗闇に置き去りにした——あんな真暗闇は経験したことがなかった。熱した金属の匂いが残っていて、灯りがまだそこにあり、警戒とともにいつでも閃く準備ができていることを教えてくれた。期待で神経が張り詰めきっていた私には、急な暗がりと地下室の冷たく湿った空気の中に、なにか沈鬱で気勢をそぐものがあるようだった。"
+  },
+  {
+   "en": "“They have but one retreat,” whispered Holmes. “That is back through the house into Saxe-Coburg Square. I hope that you have done what I asked you, Jones?”",
+   "ja": "「やつらの退路は一つだけだ」ホームズは囁いた。「家の中を抜けてサックス・コバーグ広場へ戻る道だ。私が頼んだ手はずを整えたね、ジョーンズ？」"
+  },
+  {
+   "en": "“I have an inspector and two officers waiting at the front door.”",
+   "ja": "「警部と二人の警官が正面玄関で構えています」"
+  },
+  {
+   "en": "“Then we have stopped all the holes. And now we must be silent and wait.”",
+   "ja": "「それで全ての穴は塞いだな。では静かにして待つとしよう」"
+  },
+  {
+   "en": "What a time it seemed! From comparing notes afterwards it was but an hour and a quarter, yet it appeared to me that the night must have almost gone, and the dawn be breaking above us. My limbs were weary and stiff, for I feared to change my position; yet my nerves were worked up to the highest pitch of tension, and my hearing was so acute that I could not only hear the gentle breathing of my companions, but I could distinguish the deeper, heavier in-breath of the bulky Jones from the thin, sighing note of the bank director. From my position I could look over the case in the direction of the floor. Suddenly my eyes caught the glint of a light.",
+   "ja": "なんという長い時間だったことか！ 後で時刻を照合すると、ほんの一時間十五分に過ぎなかったのだが、私には一晩ほとんどが過ぎ去り、夜明けがもう自分たちの頭上に訪れているに違いないと思われた。手足は疲れてこわばった。姿勢を変えるのが怖かったからだ。だが神経は極度の緊張にまで高まり、聴覚はたいそう敏感になって、仲間たちの静かな息遣いが聞こえるだけでなく、がっしりしたジョーンズの深く重い吸気と銀行重役の細く嘆くような呼気を聞き分けられた。私の位置からは、木箱越しに床の方向を見渡すことができた。突然、私の目に一筋の灯がちらりと見えた。"
+  },
+  {
+   "en": "At first it was but a lurid spark upon the stone pavement. Then it lengthened out until it became a yellow line, and then, without any warning or sound, a gash seemed to open and a hand appeared, a white, almost womanly hand, which felt about in the centre of the little area of light. For a minute or more the hand, with its writhing fingers, protruded out of the floor. Then it was withdrawn as suddenly as it appeared, and all was dark again save the single lurid spark which marked a chink between the stones.",
+   "ja": "最初は石畳の上にぼんやりと赤く光る火花に過ぎなかった。それがやがて長く伸びて黄色い線となり、それからなんの前触れも物音もなく裂け目がぽっかりと開いて、一本の手が——ほとんど女のように白い手が——現れ、その小さな光の範囲の中央を探り回った。一分かそれ以上、その指をくねらせながら手が床から突き出ていた。それから現れた時と同じく突然に引っ込み、石の隙間を示すただ一つのぼんやりとした赤い火花を残して、すべてはまた暗くなった。"
+  },
+  {
+   "en": "Its disappearance, however, was but momentary. With a rending, tearing sound, one of the broad, white stones turned over upon its side and left a square, gaping hole, through which streamed the light of a lantern. Over the edge there peeped a clean-cut, boyish face, which looked keenly about it, and then, with a hand on either side of the aperture, drew itself shoulder-high and waist-high, until one knee rested upon the edge. In another instant he stood at the side of the hole and was hauling after him a companion, lithe and small like himself, with a pale face and a shock of very red hair.",
+   "ja": "しかし、それが消えたのはほんの一瞬のことだった。引き裂くような、えぐるような音とともに、広く白い石の一つが横にひっくり返り、四角いぽっかりとした穴があいて、そこからランタンの光が流れ出た。その縁から、くっきりした輪郭の少年のような顔が覗き、するどくあたりを見回した。それから、両側の手を開口部の縁にかけて、肩の高さ、腰の高さまで体を引き上げ、最後に片膝を縁にかけた。もう一瞬のうちに、男は穴のそばに立ち、自分と同様しなやかで小さな、青白い顔に真っ赤な髪を逆立てた仲間を引き上げていた。"
+  },
+  {
+   "en": "“It’s all clear,” he whispered. “Have you the chisel and the bags? Great Scott! Jump, Archie, jump, and I’ll swing for it!”",
+   "ja": "「何もいないぞ」男は囁いた。「鑿と袋はあるか？　大変だ！　跳べ、アーチー、跳べ。俺に任せろ！」"
+  },
+  {
+   "en": "Sherlock Holmes had sprung out and seized the intruder by the collar. The other dived down the hole, and I heard the sound of rending cloth as Jones clutched at his skirts. The light flashed upon the barrel of a revolver, but Holmes’ hunting crop came down on the man’s wrist, and the pistol clinked upon the stone floor.",
+   "ja": "シャーロック・ホームズは跳び出して、侵入者の襟首を掴んでいた。もう一人の方が穴に飛び込もうとし、ジョーンズが彼の上衣の裾を掴んだ。布の裂ける音がした。光が拳銃の銃身に閃いたが、ホームズの狩猟鞭が男の手首に打ち下ろされ、拳銃は石の床にがちゃんと落ちた。"
+  },
+  {
+   "en": "“It’s no use, John Clay,” said Holmes blandly. “You have no chance at all.”",
+   "ja": "「無駄だ、ジョン・クレイ」ホームズは穏やかに言った。「君に勝ち目はまったくない」"
+  },
+  {
+   "en": "“So I see,” the other answered with the utmost coolness. “I fancy that my pal is all right, though I see you have got his coat-tails.”",
+   "ja": "「そう見えるな」相手は極めて冷静に答えた。「相棒は無事だと思うがな。あんたがたが掴んだのは彼の上衣の裾だけのようだから」"
+  },
+  {
+   "en": "“There are three men waiting for him at the door,” said Holmes.",
+   "ja": "「戸口で三人の男が彼を待っている」とホームズが言った。"
+  },
+  {
+   "en": "“Oh, indeed! You seem to have done the thing very completely. I must compliment you.”",
+   "ja": "「おお、そうか！　どうやらまったく抜かりなくやったらしい。お見事と褒めねばならんな」"
+  },
+  {
+   "en": "“And I you,” Holmes answered. “Your red-headed idea was very new and effective.”",
+   "ja": "「それはこちらも同じだ」ホームズは答えた。「君の赤毛の着想はとても斬新で、効果的だった」"
+  },
+  {
+   "en": "“You’ll see your pal again presently,” said Jones. “He’s quicker at climbing down holes than I am. Just hold out while I fix the derbies.”",
+   "ja": "「相棒にはじきにまた会えるぜ」ジョーンズが言った。「奴は穴を降りるのが俺より速いからな。手錠をかけるあいだ、ちょっと腕を出していてくれ」"
+  },
+  {
+   "en": "“I beg that you will not touch me with your filthy hands,” remarked our prisoner as the handcuffs clattered upon his wrists. “You may not be aware that I have royal blood in my veins. Have the goodness, also, when you address me always to say ‘sir’ and ‘please.’”",
+   "ja": "「その不潔な手で私に触れないでいただきたい」と、囚人は手錠が手首にガチャリとはまるなか言った。「私の血管には王族の血が流れていることを、あなた方はご存じないかもしれない。それから、私に話しかけるときは必ず『サー』と『どうか』をつけるように願う」"
+  },
+  {
+   "en": "“All right,” said Jones with a stare and a snigger. “Well, would you please, sir, march upstairs, where we can get a cab to carry your Highness to the police-station?”",
+   "ja": "「わかったよ」とジョーンズはじろりと見て、せせら笑いながら言った。「では、どうか、サー、二階へお進みください。そこから馬車に乗せて、あなたさまを警察署へお連れいたしますので」"
+  },
+  {
+   "en": "“That is better,” said John Clay serenely. He made a sweeping bow to the three of us and walked quietly off in the custody of the detective.",
+   "ja": "「そのほうがよい」とジョン・クレイはおだやかに言った。彼はわれわれ三人に大げさに一礼すると、刑事に見守られながら静かに立ち去った。"
+  },
+  {
+   "en": "“Really, Mr. Holmes,” said Mr. Merryweather as we followed them from the cellar, “I do not know how the bank can thank you or repay you. There is no doubt that you have detected and defeated in the most complete manner one of the most determined attempts at bank robbery that have ever come within my experience.”",
+   "ja": "「本当に、ホームズさん」と、われわれが彼らを追って地下室から出てくるとき、メリウェザー氏が言った。「銀行として、どのようにお礼を申し上げ、ご恩返しをしたらよいかわかりません。私の経験のなかでも、もっとも執拗な銀行強盗の企ての一つを、あなたはこれ以上なく完璧に見破り、打ち破ってくださったことは疑いありません」"
+  },
+  {
+   "en": "“I have had one or two little scores of my own to settle with Mr. John Clay,” said Holmes. “I have been at some small expense over this matter, which I shall expect the bank to refund, but beyond that I am amply repaid by having had an experience which is in many ways unique, and by hearing the very remarkable narrative of the Red-headed League.”",
+   "ja": "「ジョン・クレイ氏とは、わたくしも一つ二つ小さな遺恨をかたづけたいと思っていました」とホームズは言った。「この件では、わずかながら私費も使いましたので、銀行からお返しいただくことになるでしょう。しかし、それを除けば、多くの点で稀有な経験をし、そしてじつに注目すべき『赤毛組合』の物語を聞くことができただけで、わたくしは十分に報われました」"
+  },
+  {
+   "en": "“You see, Watson,” he explained in the early hours of the morning as we sat over a glass of whisky and soda in Baker Street, “it was perfectly obvious from the first that the only possible object of this rather fantastic business of the advertisement of the League, and the copying of the _Encyclopædia_, must be to get this not over-bright pawnbroker out of the way for a number of hours every day. It was a curious way of managing it, but, really, it would be difficult to suggest a better. The method was no doubt suggested to Clay’s ingenious mind by the colour of his accomplice’s hair. The £ 4 a week was a lure which must draw him, and what was it to them, who were playing for thousands? They put in the advertisement, one rogue has the temporary office, the other rogue incites the man to apply for it, and together they manage to secure his absence every morning in the week. From the time that I heard of the assistant having come for half wages, it was obvious to me that he had some strong motive for securing the situation.”",
+   "ja": "「なあ、ワトソン」と、その日の明け方近く、ベイカー街でウイスキーのソーダ割りを前に座っているとき、彼は説明した。「広告を出し、『ブリタニカ百科事典』を書き写させるという、このいささか奇妙な事業の唯一可能な目的が、あまり賢くないこの質屋を一日のうち数時間、毎日店から遠ざけることにあったのは、最初からまったく明白だったのだよ。ずいぶん風変わりなやり方だが、実際のところ、これよりうまい方法を考えだすのは難しいだろう。この手口はおそらく、共犯者の髪の色からクレイの独創的な頭脳にひらめいたのに違いない。週4ポンドというのは、彼を引き寄せるに十分な餌だし、何千という大金を狙っている連中にとって、そんなものはなにほどのことでもない。連中は広告を出し、一人の悪党が臨時の事務所をかまえ、もう一人の悪党が男をそそのかしてそれに応募させ、力を合わせて一週間の毎朝、彼が留守にするように仕向けたわけだ。助手が給料半額で働きたいと言ってきたと聞いた瞬間から、その職を得ることに、何か強い動機があることは、わたくしには明白だった」"
+  },
+  {
+   "en": "“But how could you guess what the motive was?”",
+   "ja": "「しかし、どうやってその動機が何か推測できたのですか？」"
+  },
+  {
+   "en": "“Had there been women in the house, I should have suspected a mere vulgar intrigue. That, however, was out of the question. The man’s business was a small one, and there was nothing in his house which could account for such elaborate preparations, and such an expenditure as they were at. It must, then, be something out of the house. What could it be? I thought of the assistant’s fondness for photography, and his trick of vanishing into the cellar. The cellar! There was the end of this tangled clue. Then I made inquiries as to this mysterious assistant and found that I had to deal with one of the coolest and most daring criminals in London. He was doing something in the cellar—something which took many hours a day for months on end. What could it be, once more? I could think of nothing save that he was running a tunnel to some other building.",
+   "ja": "「もしあの家に女性がいたなら、単なる俗な情事を疑っただろう。しかし、それは問題外だった。男の商売は小さく、あれほど入念な準備や、連中の費やしているああした出費を正当化できるようなものは、家の中には何もなかった。とすれば、家の外に何かがあるに違いない。何だろう？ わたくしは助手の写真趣味と、地下室に消える癖を考えた。地下室だ！ ここに、このもつれた手がかりの終着点があった。そこで、この謎の助手について調べを入れてみると、相手はロンドンでもっとも冷静で、もっとも大胆な犯罪者の一人だとわかった。彼は地下室で何かをしていた——何カ月ものあいだ、毎日何時間もかけて。では、もう一度考えてみると、それは何か？ どこか別の建物へ向かってトンネルを掘っているとしか、わたくしには思いつかなかった」"
+  },
+  {
+   "en": "“So far I had got when we went to visit the scene of action. I surprised you by beating upon the pavement with my stick. I was ascertaining whether the cellar stretched out in front or behind. It was not in front. Then I rang the bell, and, as I hoped, the assistant answered it. We have had some skirmishes, but we had never set eyes upon each other before. I hardly looked at his face. His knees were what I wished to see. You must yourself have remarked how worn, wrinkled, and stained they were. They spoke of those hours of burrowing. The only remaining point was what they were burrowing for. I walked round the corner, saw the City and Suburban Bank abutted on our friend’s premises, and felt that I had solved my problem. When you drove home after the concert I called upon Scotland Yard and upon the chairman of the bank directors, with the result that you have seen.”",
+   "ja": "「わたくしがそこまで考えたときに、我々は現場を見に行ったわけだ。わたくしがステッキで舗道をたたいて君を驚かせたのは、地下室が前に伸びているか後ろに伸びているかをたしかめるためだった。前ではなかった。それからベルを鳴らすと、期待どおり、助手が応対に出た。我々はこれまでに何度か小競り合いをしたが、顔を合わせたことはなかった。わたくしは彼の顔はほとんど見なかった。見たかったのは彼の膝だ。君自身も気づいただろうが、あれほど擦り切れ、しわになり、汚れが染みついている。あれこそ、何時間もの穴掘りの物語っていたのだ。あと一つだけ残った疑問は、何のために穴を掘っているのかだった。角を曲がってみると、シティ・アンド・サバーバン銀行が、我々の友人の建物に隣接しているのが見えた。それで問題は解決したと感じた。演奏会のあとで君が馬車で家に帰ったとき、わたくしはスコットランド・ヤードと銀行の頭取のもとを訪ねた。その結果は君が見たとおりだ」"
+  },
+  {
+   "en": "“And how could you tell that they would make their attempt to-night?” I asked.",
+   "ja": "「では、今夜彼らが決行するというのは、どうしてわかったのですか？」と私はたずねた。"
+  },
+  {
+   "en": "“Well, when they closed their League offices that was a sign that they cared no longer about Mr. Jabez Wilson’s presence—in other words, that they had completed their tunnel. But it was essential that they should use it soon, as it might be discovered, or the bullion might be removed. Saturday would suit them better than any other day, as it would give them two days for their escape. For all these reasons I expected them to come to-night.”",
+   "ja": "「ああ、連中が組合の事務所を閉じたということは、もはやジェイベズ・ウィルソン氏がいるかどうかを気にしなくなったというしるしだ——言い換えれば、トンネルが完成したということだ。しかし、トンネルは発見されるかもしれないし、金塊が移されるかもしれないから、すぐに使うことが肝心だった。土曜日なら他のどの日よりも都合がいい。二日間の逃走時間がとれるからだ。これらすべての理由から、わたくしは連中が今夜来ると予想したのだよ」"
+  },
+  {
+   "en": "“You reasoned it out beautifully,” I exclaimed in unfeigned admiration. “It is so long a chain, and yet every link rings true.”",
+   "ja": "「見事に推論されましたね」と私は心からの感嘆の声をあげた。「とても長い鎖なのに、どの輪も真実の音を響かせています」"
+  },
+  {
+   "en": "“It saved me from ennui,” he answered, yawning. “Alas! I already feel it closing in upon me. My life is spent in one long effort to escape from the commonplaces of existence. These little problems help me to do so.”",
+   "ja": "「おかげで退屈せずにすんだ」と彼はあくびしながら答えた。「ああ！ もうすでに、退屈がすぐそこまで迫っているのを感じる。わたくしの人生は、存在のありふれたことから逃れようとする、一つの長い努力に費やされている。こうした小さな問題が、その助けになるのだ」"
+  },
+  {
+   "en": "“And you are a benefactor of the race,” said I.",
+   "ja": "「それに、あなたは人類の恩人でもあります」と私は言った。"
+  },
+  {
+   "en": "He shrugged his shoulders. “Well, perhaps, after all, it is of some little use,” he remarked. “‘_L’homme c’est rien—l’œuvre c’est tout_,’ as Gustave Flaubert wrote to George Sand.”",
+   "ja": "彼は肩をすくめた。「まあ、結局のところ、少しばかりは役に立っているのかもしれない」と彼は言った。「『 _L’homme c’est rien—l’œuvre c’est tout_ （人間は無に等しく、作品こそがすべてである）』、ギュスターヴ・フローベールがジョルジュ・サンドに書き送ったとおりだ」"
+  }
+ ]
+}

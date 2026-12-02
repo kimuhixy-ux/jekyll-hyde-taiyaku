@@ -1,0 +1,51 @@
+[
+ {
+  "no": 1,
+  "titleEn": "The Boat",
+  "titleJa": "小舟",
+  "paragraphs": 21,
+  "words": 987
+ },
+ {
+  "no": 2,
+  "titleEn": "The Gull",
+  "titleJa": "カモメ",
+  "paragraphs": 23,
+  "words": 1027
+ },
+ {
+  "no": 3,
+  "titleEn": "The Lighthouse",
+  "titleJa": "灯台",
+  "paragraphs": 16,
+  "words": 1051
+ },
+ {
+  "no": 4,
+  "titleEn": "The House of Refuge",
+  "titleJa": "救難所",
+  "paragraphs": 90,
+  "words": 2167
+ },
+ {
+  "no": 5,
+  "titleEn": "The Night",
+  "titleJa": "夜",
+  "paragraphs": 23,
+  "words": 971
+ },
+ {
+  "no": 6,
+  "titleEn": "The Soldier of the Legion",
+  "titleJa": "外人部隊の兵士",
+  "paragraphs": 29,
+  "words": 1184
+ },
+ {
+  "no": 7,
+  "titleEn": "The Surf",
+  "titleJa": "波打ち際",
+  "paragraphs": 39,
+  "words": 1930
+ }
+]

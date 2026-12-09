@@ -339,6 +339,49 @@ BOOKS = {
             ('=IV.', 'Oronte', 'オロンテ'),
         ],
     },
+    'cask-of-amontillado': {
+        'src': 'source/cask-of-amontillado/cask-of-amontillado.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>The thousand injuries of Fortunato', 'The Carnival', '謝肉祭の夜'),
+            ('>At the most remote end of the crypt', 'The Niche', '地下の壁のくぼみ'),
+        ],
+    },
+    'birthmark': {
+        'src': 'source/birthmark/birthmark.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>In the latter part of the last century', 'The Crimson Hand', '赤い手形'),
+            ('>The next day Aylmer apprised his wife', 'The Laboratory', '実験室'),
+            ('>To dispel the tedium of the hours', 'The Folio', '研究の記録'),
+            ('>He conducted her back and took leave', 'The Draught', '最後の薬'),
+        ],
+    },
+    'selfish-giant': {
+        'src': 'source/selfish-giant/selfish-giant.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>EVERY afternoon', 'The Garden', '大男の庭'),
+            ('>One morning the Giant was lying awake', 'The Little Boy', '小さな男の子'),
+        ],
+    },
+    'eveline': {
+        'src': 'source/eveline/eveline.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>She sat at the window', 'At the Window', '窓辺'),
+            ('>She stood among the swaying crowd', 'North Wall', '波止場'),
+        ],
+    },
+    'ransom-of-red-chief': {
+        'src': 'source/ransom-of-red-chief/ransom-of-red-chief.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>It looked like a good thing', 'The Kidnapping', '誘拐'),
+            ('>Just at daybreak, I was awakened', 'Red Chief', '赤い酋長'),
+            ('>I walked over to Poplar Cove', 'The Answer', '父親の返事'),
+        ],
+    },
 }
 
 

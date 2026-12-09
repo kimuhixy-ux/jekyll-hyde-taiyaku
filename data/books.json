@@ -358,5 +358,65 @@
     "gutenberg": 2715,
     "unit": "部",
     "properNouns": ["Monarch", "Major", "Churm", "Oronte", "Jack", "Hawley", "Claude", "Rivet", "Rutland", "Ramsay", "Cheapside", "Italian", "English", "God"]
+  },
+  {
+    "id": "cask-of-amontillado",
+    "titleEn": "The Cask of Amontillado",
+    "titleJa": "アモンティリャードの酒樽",
+    "subtitleJa": "アモンティリャードの酒樽",
+    "author": "エドガー・アラン・ポー",
+    "authorShort": "ポー",
+    "year": 1846,
+    "gutenberg": 2148,
+    "unit": "部",
+    "properNouns": ["Fortunato", "Montresor", "Montressor", "Amontillado", "Luchesi", "Medoc", "Sherry", "De", "Gr", "Italians", "Italian", "British", "God"]
+  },
+  {
+    "id": "birthmark",
+    "titleEn": "The Birthmark",
+    "titleJa": "痣",
+    "subtitleJa": "痣",
+    "author": "ナサニエル・ホーソーン",
+    "authorShort": "ホーソーン",
+    "year": 1843,
+    "gutenberg": 512,
+    "unit": "部",
+    "properNouns": ["Aylmer", "Alymer", "Georgiana", "Aminadab", "Eve", "Pygmalion", "Europe", "Albertus", "Magnus", "Agrippa", "Paracelsus", "Brazen", "Head", "Royal", "Transactions", "Nature", "Heaven", "God"]
+  },
+  {
+    "id": "selfish-giant",
+    "titleEn": "The Selfish Giant",
+    "titleJa": "わがままな大男",
+    "subtitleJa": "わがままな大男",
+    "author": "オスカー・ワイルド",
+    "authorShort": "ワイルド",
+    "year": 1888,
+    "gutenberg": 902,
+    "unit": "部",
+    "properNouns": ["Giant", "Cornish", "Spring", "Summer", "Autumn", "Winter", "Snow", "Frost", "North", "Wind", "Hail", "Paradise", "Love", "God"]
+  },
+  {
+    "id": "eveline",
+    "titleEn": "Eveline",
+    "titleJa": "エヴリン",
+    "subtitleJa": "エヴリン（『ダブリン市民』より）",
+    "author": "ジェイムズ・ジョイス",
+    "authorShort": "ジョイス",
+    "year": 1914,
+    "gutenberg": 2814,
+    "unit": "部",
+    "properNouns": ["Eveline", "Evvy", "Frank", "Harry", "Ernest", "Keogh", "Dunn", "Dunns", "Devines", "Waters", "Hill", "Gavan", "Tizzie", "Seraun", "Belfast", "Melbourne", "Buenos", "Ayres", "Bohemian", "Allan", "Line", "Canada", "Magellan", "Patagonians", "Howth", "Italy", "Italians", "Alacoque", "Margaret", "Mary", "North", "Wall", "England", "God"]
+  },
+  {
+    "id": "ransom-of-red-chief",
+    "titleEn": "The Ransom of Red Chief",
+    "titleJa": "赤い酋長の身代金",
+    "subtitleJa": "赤い酋長の身代金",
+    "author": "O・ヘンリー",
+    "authorShort": "O・ヘンリー",
+    "year": 1907,
+    "gutenberg": 1595,
+    "unit": "部",
+    "properNouns": ["Bill", "Driscoll", "Sam", "Johnny", "Ebenezer", "Dorset", "Red", "Chief", "Snake", "Hank", "Old", "Black", "Scout", "Summit", "Poplar", "Cove", "Alabama", "Illinois", "Geronimo", "Jimmy", "Talbot", "Murray", "Aunt", "Jane", "Palestine", "Philoctetes", "Indian", "Indians", "Canadian", "Central", "Southern", "Middle", "Western", "Maypole", "God"]
   }
 ]

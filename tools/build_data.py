@@ -382,6 +382,45 @@ BOOKS = {
             ('>I walked over to Poplar Cove', 'The Answer', '父親の返事'),
         ],
     },
+    'nightingale-and-rose': {
+        'src': 'source/nightingale-and-rose/nightingale-and-rose.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>“SHE said that she would dance', 'The Student', '学生の嘆き'),
+            ('>So the Nightingale flew over to the Rose-tree that was growing beneath', 'The Red Rose', '赤いばら'),
+        ],
+    },
+    'velveteen-rabbit': {
+        'src': 'source/velveteen-rabbit/velveteen-rabbit.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>There was once a velveteen rabbit', 'What Is Real?', '本物ってなに？'),
+            ('>That was a wonderful Summer!', 'Summer Days', '夏の日'),
+            ('>And then, one day, the Boy was ill.', 'The Fairy Flower', '妖精の花'),
+        ],
+    },
+    'after-twenty-years': {
+        'src': 'source/after-twenty-years/after-twenty-years.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>The policeman on the beat', 'After Twenty Years', '二十年後'),
+        ],
+    },
+    'elephants-child': {
+        'src': 'source/elephants-child/elephants-child.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>In the High and Far-Off Times', 'Satiable Curtiosity', '知りたがりの子'),
+            ('>But it was really the Crocodile', 'The Crocodile', 'ワニ'),
+        ],
+    },
+    'peter-rabbit': {
+        'src': 'source/peter-rabbit/peter-rabbit.txt',
+        'startAfter': '@@BODY@@',
+        'chapters': [
+            ('>Once upon a time there were four', 'The Tale of Peter Rabbit', 'ピーターラビットのおはなし'),
+        ],
+    },
 }
 
 

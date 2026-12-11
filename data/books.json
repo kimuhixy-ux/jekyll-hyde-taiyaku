@@ -418,5 +418,65 @@
     "gutenberg": 1595,
     "unit": "部",
     "properNouns": ["Bill", "Driscoll", "Sam", "Johnny", "Ebenezer", "Dorset", "Red", "Chief", "Snake", "Hank", "Old", "Black", "Scout", "Summit", "Poplar", "Cove", "Alabama", "Illinois", "Geronimo", "Jimmy", "Talbot", "Murray", "Aunt", "Jane", "Palestine", "Philoctetes", "Indian", "Indians", "Canadian", "Central", "Southern", "Middle", "Western", "Maypole", "God"]
+  },
+  {
+    "id": "nightingale-and-rose",
+    "titleEn": "The Nightingale and the Rose",
+    "titleJa": "ナイチンゲールとばら",
+    "subtitleJa": "ナイチンゲールとばら（『幸福な王子』より）",
+    "author": "オスカー・ワイルド",
+    "authorShort": "ワイルド",
+    "year": 1888,
+    "gutenberg": 902,
+    "unit": "部",
+    "properNouns": ["Nightingale", "Student", "Professor", "Rose", "Rose-tree", "Lizard", "Butterfly", "Daisy", "Oak-tree", "Moon", "Love", "Logic", "Philosophy", "Metaphysics", "Chamberlain", "Prince", "Death", "Life"]
+  },
+  {
+    "id": "velveteen-rabbit",
+    "titleEn": "The Velveteen Rabbit",
+    "titleJa": "ビロードのうさぎ",
+    "subtitleJa": "ビロードのうさぎ",
+    "author": "マージェリィ・ウィリアムズ",
+    "authorShort": "ウィリアムズ",
+    "year": 1922,
+    "gutenberg": 11757,
+    "unit": "部",
+    "properNouns": ["Rabbit", "Bunny", "Boy", "Skin", "Horse", "Nana", "Timothy", "Fairy", "Christmas", "Real", "Government", "Spring", "Summer", "Autumn", "Winter"]
+  },
+  {
+    "id": "after-twenty-years",
+    "titleEn": "After Twenty Years",
+    "titleJa": "二十年後",
+    "subtitleJa": "二十年後（『四百万』より）",
+    "author": "O・ヘンリー",
+    "authorShort": "O・ヘンリー",
+    "year": 1906,
+    "gutenberg": 2776,
+    "unit": "部",
+    "properNouns": ["Jimmy", "Wells", "Bob", "Brady", "Silky", "Big", "Joe", "New", "York", "West", "Chicago"]
+  },
+  {
+    "id": "elephants-child",
+    "titleEn": "The Elephant’s Child",
+    "titleJa": "ゾウの子",
+    "subtitleJa": "ゾウの子（『なぜなぜ物語』より）",
+    "author": "ラドヤード・キプリング",
+    "authorShort": "キプリング",
+    "year": 1902,
+    "gutenberg": 2781,
+    "unit": "部",
+    "properNouns": ["Elephant", "Elephant’s", "Child", "Ostrich", "Giraffe", "Hippopotamus", "Baboon", "Kolokolo", "Bird", "Crocodile", "Bi-Coloured-Python-Rock-Snake", "Limpopo", "Africa", "Graham’s", "Town", "Kimberley", "Khama’s", "Country", "Best", "Beloved", "Pachyderm", "Bananas"]
+  },
+  {
+    "id": "peter-rabbit",
+    "titleEn": "The Tale of Peter Rabbit",
+    "titleJa": "ピーターラビットのおはなし",
+    "subtitleJa": "ピーターラビットのおはなし",
+    "author": "ビアトリクス・ポター",
+    "authorShort": "ポター",
+    "year": 1902,
+    "gutenberg": 14838,
+    "unit": "部",
+    "properNouns": ["Peter", "Rabbit", "Flopsy", "Mopsy", "Cotton-tail", "Cottontail", "Mrs.", "Mr.", "McGregor", "McGregor’s"]
   }
 ]

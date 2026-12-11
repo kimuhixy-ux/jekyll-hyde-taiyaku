@@ -2,7 +2,7 @@
 """各作品の本文から、いまの日常会話でも使う英語フレーズを DeepSeek に選ばせ、data/phrases.json にまとめる。
 
 使い方: python3 tools/extract_phrases.py [<id> ...] [--model ds-pro] [--jobs 4] [--round 2]
-  id を省くと全作品。--round 2 以降は、それまでに選んだ表現を避けて追加で選ばせる。済んだ作品は .deepseek-work/phrases/<id>.json に残り、やり直さない。
+  id を省くと全作品。--append は data/phrases.json の並びを保ったまま、まだ入っていない作品の分を末尾に足す。--round 2 以降は、それまでに選んだ表現を避けて追加で選ばせる。済んだ作品は .deepseek-work/phrases/<id>.json に残り、やり直さない。
 毎朝のメール（クラウドルーティン）は data/phrases.json を上から順に読む。
 """
 import argparse
@@ -43,6 +43,7 @@ SKIP = {
   'agreeable to (someone)', 'go to thunder', 'in the eye of day', 'upon my word', 'lose by it',
   'ere long', 'in company with', 'come near to (doing something)', 'for ...\'s sake', 'lit up', 'go in',
   'tired of doing', 'in consequence', 'in a tone of ...', 'a sense of something', 'at variance with',
+  'not at all astonished', 'give oneself up for lost', 'of what use is it ...?', 'fling oneself down',
 }
 
 PROMPT = """あなたは日本人に英会話を教える講師です。{author}『{title}』の英語本文から、
@@ -159,9 +160,9 @@ def book_phrases(book_id):
   return [p for n in sorted(rounds) for p in rounds[n]]
 
 
-def merge(books):
+def interleave(books, seen):
   """毎日いろいろな作品が混ざるよう、作品を順に1個ずつ取り出して並べる"""
-  lists, seen = [], set()
+  lists = []
   for b in books:
     lst = []
     for p in book_phrases(b['id']):
@@ -176,9 +177,25 @@ def merge(books):
     for lst in lists:
       if lst:
         out.append(lst.pop(0))
+  return out
+
+
+def write_phrases(out):
   (ROOT / 'data' / 'phrases.json').write_text(
     json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
   print(f'data/phrases.json に {len(out)} 個')
+
+
+def merge(books):
+  write_phrases(interleave(books, set()))
+
+
+def append(books):
+  """毎朝のメールは先頭から順に送るので、すでにある並びは変えずに新しい作品の分だけ末尾に足す"""
+  path = ROOT / 'data' / 'phrases.json'
+  old = json.loads(path.read_text(encoding='utf-8'))
+  seen = {phrase_key(p['phrase']) for p in old}
+  write_phrases(old + interleave([b for b in books if b['id'] not in {p['book'] for p in old}], seen))
 
 
 def main():
@@ -187,6 +204,7 @@ def main():
   ap.add_argument('--model', default='ds-pro')
   ap.add_argument('--jobs', type=int, default=4)
   ap.add_argument('--round', type=int, default=1)
+  ap.add_argument('--append', action='store_true')
   args = ap.parse_args()
   books = json.loads((ROOT / 'data' / 'books.json').read_text(encoding='utf-8'))
   targets = [b for b in books if not args.ids or b['id'] in args.ids]
@@ -195,7 +213,10 @@ def main():
     avoid = {p['phrase'] for b in books for p in book_phrases(b['id'])} if args.round > 1 else set()
     for msg in ex.map(extract, [(b, args.model, args.round, avoid) for b in targets]):
       print(msg, flush=True)
-  merge(books)
+  if args.append:
+    append(targets)
+  else:
+    merge(books)
 
 
 if __name__ == '__main__':

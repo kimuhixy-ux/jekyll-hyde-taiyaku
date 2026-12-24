@@ -147,6 +147,7 @@ function renderToc() {
     resume.textContent = `続きから読む：${unitLabel(last.no)} ${last.titleJa}`;
     resume.addEventListener('click', () => { location.hash = chapterHash(last.no, pos.para || 1); });
   }
+  if (pos.marks?.length) resume.after(buildMarkList(pos.marks));
   view.replaceChildren(frag);
   setBack('‹ 本棚', '');
   barTitle.textContent = currentBook.titleJa;
@@ -159,10 +160,60 @@ function setBack(label, hash) {
   backHash = hash;
 }
 
-function buildParagraph(p, index, chNo) {
+// ---- 栞 ----
+// 自動で動く読書位置とは別に、あとで戻りたい段落を自分で残せるよう、作品ごとに章と段落の組で持つ
+function loadMarks() {
+  return loadState().books?.[currentBook.id]?.marks || [];
+}
+
+function isMarked(marks, chNo, paraNo) {
+  return marks.some((m) => m.ch === chNo && m.p === paraNo);
+}
+
+function toggleMark(chNo, paraNo) {
+  const marks = loadMarks();
+  const on = !isMarked(marks, chNo, paraNo);
+  const next = on
+    ? [...marks, { ch: chNo, p: paraNo }].sort((a, b) => a.ch - b.ch || a.p - b.p)
+    : marks.filter((m) => !(m.ch === chNo && m.p === paraNo));
+  saveBookState({ marks: next });
+  return on;
+}
+
+function buildMarkButton(chNo, paraNo, marks) {
+  const btn = el('button', 'mark-button', '栞');
+  btn.type = 'button';
+  const show = (on) => {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? '栞を外す' : '栞をはさむ');
+  };
+  show(isMarked(marks, chNo, paraNo));
+  btn.addEventListener('click', (e) => {
+    // 「訳を隠す」のときの段落タップ（訳の開閉）まで一緒に起きないようにする
+    e.stopPropagation();
+    show(toggleMark(chNo, paraNo));
+  });
+  return btn;
+}
+
+function buildMarkList(marks) {
+  const section = el('section', 'marks');
+  const list = el('ol', 'chapter-list');
+  marks.forEach((m) => {
+    const ch = toc.find((c) => c.no === m.ch);
+    if (!ch) return;
+    list.append(listButton(`${unitLabel(m.ch)} ¶ ${m.p}`, ch.titleJa, () => { location.hash = chapterHash(m.ch, m.p); }));
+  });
+  section.append(el('h2', 'marks-title', `栞（${marks.length}）`), list);
+  return section;
+}
+
+function buildParagraph(p, index, chNo, marks) {
   const box = el('article', 'para');
   box.id = `p${index + 1}`;
-  box.append(el('div', 'para-no', `¶ ${index + 1}`));
+  const no = el('div', 'para-no');
+  no.append(el('span', '', `¶ ${index + 1}`), buildMarkButton(chNo, index + 1, marks));
+  box.append(no);
   const en = el('p', 'para-en');
   en.lang = 'en';
   appendRichText(en, p.en);
@@ -210,7 +261,8 @@ async function renderChapter(no, paraNo) {
   head.append(el('h2', '', `${ch.no}. ${ch.titleEn}`), el('p', '', ch.titleJa));
   const frag = document.createDocumentFragment();
   frag.append(head);
-  ch.paragraphs.forEach((p, i) => frag.append(buildParagraph(p, i, ch.no)));
+  const marks = loadMarks();
+  ch.paragraphs.forEach((p, i) => frag.append(buildParagraph(p, i, ch.no, marks)));
   frag.append(buildChapterNav(ch.no));
   view.replaceChildren(frag);
   setBack('‹ 目次', `book=${currentBook.id}`);

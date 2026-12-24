@@ -230,6 +230,48 @@ main {
   font-weight: bold;
 }
 
+/* 栞 */
+.para-no {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mark-button {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -10px -6px -10px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mark-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.marks-title {
+  margin: 16px 0 4px;
+  font-size: 16px;
+}
+
+/* 訳だけ: 原文を出さず、訳を本文の大きさで続けて読む */
+body[data-mode='ja'] .para-en {
+  display: none;
+}
+
+body[data-mode='ja'] .para-ja {
+  margin-top: 0;
+  padding: 0;
+  background: none;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
 /* 英文のみ: 訳を出さない */
 body[data-mode='en'] .para-ja {
   display: none;

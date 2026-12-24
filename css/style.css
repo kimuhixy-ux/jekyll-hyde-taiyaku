@@ -240,7 +240,7 @@ main {
 .mark-button {
   min-width: 44px;
   min-height: 44px;
-  margin: -10px -6px -10px 0;
+  margin: 4px -6px 4px 0;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: none;
@@ -657,6 +657,11 @@ body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .para {
 
 body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .para-ja {
   line-height: 1.9;
+}
+
+/* 縦書きでは段落番号の欄が縦に伸びるので、ボタンを欄の幅の中に収めて隣の段落へはみ出させない */
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .mark-button {
+  margin: 0 0 0 4px;
 }
 
 body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .chapter-nav {

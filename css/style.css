@@ -427,3 +427,189 @@ body[data-mode='hide'] .para:not(.open) .para-ja {
 body.has-send-bar main {
   padding-bottom: calc(env(safe-area-inset-bottom) + 140px);
 }
+
+/* ---- マーカー・付箋（js/memo.js） ---- */
+/* 付箋ボタンは栞ボタンの隣に寄せる。段落番号の行は両端揃えなので、栞を右へ押しやる */
+.para-no .mark-button:not(.memo-add) { margin-left: auto; }
+.para-no .memo-add { margin-left: 14px; }
+
+mark.hl {
+  color: inherit;
+  border-radius: 2px;
+  padding: 0;
+}
+
+.hl-y { background: rgba(255, 212, 0, 0.5); }
+.hl-p { background: rgba(255, 120, 170, 0.4); }
+.hl-b { background: rgba(90, 170, 255, 0.4); }
+
+/* 下は単語の意味の欄と単語帳の帯が使うので、色のボタンは上のバーのすぐ下に出す */
+.memo-bar {
+  position: fixed;
+  top: var(--bar-h);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px calc(env(safe-area-inset-right) + 12px) 8px calc(env(safe-area-inset-left) + 12px);
+  background: rgba(40, 40, 40, 0.94);
+}
+
+.memo-bar[hidden] { display: none; }
+
+.memo-bar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  font-size: 15px;
+}
+
+.memo-bar .c-y { background: #ffd400; }
+.memo-bar .c-p { background: #ff9cc0; }
+.memo-bar .c-b { background: #9ccaff; }
+
+.memo-note {
+  margin: -8px 0 20px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff6b0;
+  color: #3a3000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.memo-note blockquote {
+  margin: 0 0 6px;
+  padding-left: 8px;
+  border-left: 3px solid rgba(0, 0, 0, 0.25);
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+.memo-note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 4.5em;
+  padding: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+.memo-del,
+.memo-tool {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  color: inherit;
+  font-size: 13px;
+}
+
+.memo-tool[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: bold;
+}
+
+.memo-ink { margin-top: 8px; }
+.memo-ink[hidden] { display: none; }
+
+/* 紙の色は暗い画面でも変えない。黒・青のインクが見えなくなるため */
+.memo-ink canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1000 / 450;
+  border-radius: 6px;
+  background: #fffdf2;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+  touch-action: pan-x pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.memo-ink-tools,
+.memo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.memo-list ul {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.memo-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.memo-list li a {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.memo-list li small {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memo-list h2 {
+  margin: 16px 0 6px;
+  font-size: 16px;
+}
+
+.memo-list .bm-del {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+}
+
+.memo-list .bm-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.memo-chip {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 4px;
+  border-radius: 3px;
+  vertical-align: -2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .memo-note { background: #4a4320; color: #f3ecc8; }
+  .memo-note textarea { background: rgba(0, 0, 0, 0.25); }
+  .memo-note blockquote { border-left-color: rgba(255, 255, 255, 0.3); }
+  .memo-del, .memo-tool { background: rgba(0, 0, 0, 0.2); border-color: rgba(255, 255, 255, 0.3); }
+}

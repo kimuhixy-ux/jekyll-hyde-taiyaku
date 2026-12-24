@@ -147,7 +147,9 @@ function renderToc() {
     resume.textContent = `続きから読む：${unitLabel(last.no)} ${last.titleJa}`;
     resume.addEventListener('click', () => { location.hash = chapterHash(last.no, pos.para || 1); });
   }
-  if (pos.marks?.length) resume.after(buildMarkList(pos.marks));
+  const marks = loadMarks();
+  const memoList = taiyakuMemo.tocSection(currentBook.id, (ch, p) => `#${chapterHash(ch, p)}`);
+  resume.after(...(marks.length ? [buildMarkList(marks)] : []), memoList);
   view.replaceChildren(frag);
   setBack('‹ 本棚', '');
   barTitle.textContent = currentBook.titleJa;
@@ -163,7 +165,7 @@ function setBack(label, hash) {
 // ---- 栞 ----
 // 自動で動く読書位置とは別に、あとで戻りたい段落を自分で残せるよう、作品ごとに章と段落の組で持つ
 function loadMarks() {
-  return loadState().books?.[currentBook.id]?.marks || [];
+  return taiyakuMemo.getMarks(currentBook.id);
 }
 
 function isMarked(marks, chNo, paraNo) {
@@ -176,13 +178,14 @@ function toggleMark(chNo, paraNo) {
   const next = on
     ? [...marks, { ch: chNo, p: paraNo }].sort((a, b) => a.ch - b.ch || a.p - b.p)
     : marks.filter((m) => !(m.ch === chNo && m.p === paraNo));
-  saveBookState({ marks: next });
+  taiyakuMemo.setMarks(currentBook.id, next);
   return on;
 }
 
 function buildMarkButton(chNo, paraNo, marks) {
   const btn = el('button', 'mark-button', '栞');
   btn.type = 'button';
+  btn.dataset.p = paraNo;
   const show = (on) => {
     btn.setAttribute('aria-pressed', String(on));
     btn.setAttribute('aria-label', on ? '栞を外す' : '栞をはさむ');
@@ -265,6 +268,7 @@ async function renderChapter(no, paraNo) {
   ch.paragraphs.forEach((p, i) => frag.append(buildParagraph(p, i, ch.no, marks)));
   frag.append(buildChapterNav(ch.no));
   view.replaceChildren(frag);
+  taiyakuMemo.attachChapter({ book: currentBook.id, ch: ch.no, title: unitLabel(ch.no), units: [...view.querySelectorAll('.para')] });
   setBack('‹ 目次', `book=${currentBook.id}`);
   barTitle.textContent = `${unitLabel(ch.no)} ${ch.titleJa}`;
   scrollToParagraph(paraNo);
@@ -525,6 +529,13 @@ async function init() {
     view.replaceChildren(el('p', 'message', '本棚を読み込めませんでした。'));
     return;
   }
+  taiyakuMemo.init({
+    key: STORAGE_KEY,
+    // 栞は前の版では読書位置と同じ所に入れていたので、最初の1回だけ付箋と同じ保存場所へ移す
+    legacyMarks: () => Object.fromEntries(Object.entries(loadState().books || {}).map(([id, b]) => [id, b.marks || []])),
+    // 目次を開いているときに別の端末の栞が届いたら、一覧を出し直す
+    onRemote: () => { if (currentBook && view.querySelector('.credit-source')) renderToc(); },
+  });
   window.addEventListener('hashchange', route);
   route();
   if ('serviceWorker' in navigator) {

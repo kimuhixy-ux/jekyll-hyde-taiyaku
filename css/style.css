@@ -613,3 +613,66 @@ mark.hl {
   .memo-note blockquote { border-left-color: rgba(255, 255, 255, 0.3); }
   .memo-del, .memo-tool { background: rgba(0, 0, 0, 0.2); border-color: rgba(255, 255, 255, 0.3); }
 }
+
+/* 縦書きの切り替え。「訳だけ」のときだけ出す */
+.vertical-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  font-size: 14px;
+}
+
+.vertical-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* 縦書き: 訳だけのとき、章の本文を右から左へ縦に組む。窓ではなく本文の欄を横に送って読む */
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) {
+  writing-mode: vertical-rl;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: calc(var(--bar-h) + env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 16px);
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .chapter-head {
+  margin: 0 0 0 24px;
+}
+
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .para {
+  margin: 0 0 0 20px;
+  padding: 0 0 0 16px;
+  border-bottom: none;
+  border-left: 1px solid var(--line);
+}
+
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .para-ja {
+  line-height: 1.9;
+}
+
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .chapter-nav {
+  margin: 0 24px 0 0;
+}
+
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .chapter-nav button {
+  min-width: 48px;
+}
+
+/* 付箋は書きこむ欄と手書きの紙があるので、縦書きの中でも横書きのまま置く */
+body[data-mode='ja'][data-vertical='on'] main:has(> .chapter-head) .memo-note {
+  writing-mode: horizontal-tb;
+  width: min(22em, 80vw);
+  max-height: 100%;
+  overflow-y: auto;
+  margin: 0 0 0 20px;
+  font-family: -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+}

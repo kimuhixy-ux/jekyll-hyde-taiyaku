@@ -7,6 +7,7 @@ const view = document.getElementById('view');
 const backButton = document.getElementById('backButton');
 const barTitle = document.getElementById('barTitle');
 const modeButtons = document.querySelectorAll('.mode-switch button');
+const verticalButton = document.getElementById('verticalButton');
 
 let books = [];
 let currentBook = null;
@@ -83,9 +84,29 @@ function el(tag, className, text) {
 }
 
 function setMode(mode) {
-  document.body.dataset.mode = mode;
+  keepPosition(() => { document.body.dataset.mode = mode; });
   modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  verticalButton.hidden = mode !== 'ja';
   saveState({ mode });
+}
+
+// 縦書きは「訳だけ」のときだけ効く（条件は CSS 側）。押すたびに縦と横を切り替える
+function setVertical(on) {
+  keepPosition(() => { document.body.dataset.vertical = on ? 'on' : 'off'; });
+  verticalButton.setAttribute('aria-pressed', String(on));
+  saveState({ vertical: on });
+}
+
+// 組み方が変わると段落の位置が大きくずれるので、切り替える前に読んでいた段落へ戻す
+function keepPosition(change) {
+  const paraNo = currentParagraph();
+  change();
+  if (paraNo) scrollToParagraph(paraNo);
+}
+
+// 縦書きかどうかは条件を JS で二重に持たず、実際に組まれた向きで決める
+function isVertical() {
+  return getComputedStyle(view).writingMode === 'vertical-rl';
 }
 
 function listButton(titleEn, titleJa, onClick) {
@@ -277,6 +298,10 @@ async function renderChapter(no, paraNo) {
 
 function scrollToParagraph(paraNo) {
   const target = paraNo > 1 ? document.getElementById(`p${paraNo}`) : null;
+  if (isVertical()) {
+    scrollVertical(target);
+    return;
+  }
   if (!target) {
     window.scrollTo(0, 0);
     return;
@@ -285,14 +310,35 @@ function scrollToParagraph(paraNo) {
   window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - barHeight - 8);
 }
 
+// 縦書きでは本文の欄が右から左へ流れるので、窓ではなく本文の欄を横に動かし、段落の右端を画面の右に合わせる
+function scrollVertical(target) {
+  window.scrollTo(0, 0);
+  if (!target) {
+    view.scrollLeft = 0;
+    return;
+  }
+  view.scrollLeft += target.getBoundingClientRect().right - view.getBoundingClientRect().right + 16;
+}
+
+// いま読んでいる段落の番号。縦書きでは画面の右端、横書きでは上のバーの下端を基準にする
+function currentParagraph() {
+  const paras = [...view.querySelectorAll('.para')];
+  if (isVertical()) {
+    const right = view.getBoundingClientRect().right - 24;
+    const current = paras.find((p) => p.getBoundingClientRect().left < right);
+    return current ? Number(current.id.slice(1)) : 0;
+  }
+  const barHeight = document.querySelector('.top-bar').offsetHeight;
+  const current = paras.find((p) => p.getBoundingClientRect().bottom > barHeight + 8);
+  return current ? Number(current.id.slice(1)) : 0;
+}
+
 // いま画面上端にある段落番号を覚えておき、次回そこから再開できるようにする
 function rememberPosition() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    const barHeight = document.querySelector('.top-bar').offsetHeight;
-    const paras = view.querySelectorAll('.para');
-    const current = [...paras].find((p) => p.getBoundingClientRect().bottom > barHeight + 8);
-    if (current && currentBook) saveBookState({ para: Number(current.id.slice(1)) });
+    const paraNo = currentParagraph();
+    if (paraNo && currentBook) saveBookState({ para: paraNo });
   }, 300);
 }
 
@@ -507,6 +553,8 @@ async function init() {
   migrateState();
   setMode(loadState().mode || 'both');
   modeButtons.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  setVertical(Boolean(loadState().vertical));
+  verticalButton.addEventListener('click', () => setVertical(verticalButton.getAttribute('aria-pressed') !== 'true'));
   backButton.addEventListener('click', () => { location.hash = backHash; });
   document.getElementById('sendButton').addEventListener('click', () => handleSendWords());
   document.getElementById('clearButton').addEventListener('click', clearPickedWords);
@@ -519,9 +567,18 @@ async function init() {
   updateSendBar();
   syncBarHeight();
   window.addEventListener('resize', syncBarHeight);
-  window.addEventListener('scroll', () => {
+  const onScroll = () => {
     if (view.querySelector('.para')) rememberPosition();
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // 縦書きのときは本文の欄そのものが横に動く
+  view.addEventListener('scroll', onScroll, { passive: true });
+  // PC のホイールは縦にしか回らないので、縦書きのときは横送りに読み替える
+  view.addEventListener('wheel', (e) => {
+    if (!isVertical() || e.target.closest('.memo-note') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    view.scrollLeft -= e.deltaY;
+  }, { passive: false });
   try {
     const res = await fetch('data/books.json');
     books = await res.json();
